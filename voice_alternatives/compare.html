@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alternatif Suara Cimo — Mirip Kuon</title>
+<style>
+  :root{--ink:#1b2340;--muted:#63709a;--line:#e3e8f5;--brand:#5a6cf5;--bg:#f6f8ff;--card:#fff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:940px;margin:0 auto;padding:34px 20px 60px}
+  h1{font-size:28px;margin:0 0 6px;letter-spacing:-.4px}
+  h2{font-size:19px;margin:34px 0 12px}
+  .sub{color:var(--muted);margin:0 0 26px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:10px 0;box-shadow:0 4px 18px rgba(40,60,140,.05)}
+  .card.best{border-color:#a9b6ff;box-shadow:0 6px 22px rgba(90,108,245,.14)}
+  .row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .tag{font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;background:#eef1ff;color:var(--brand);white-space:nowrap}
+  .tag.orig{background:#fff0e6;color:#c1631f}
+  .tag.alt{background:#eaf8f0;color:#208452}
+  .name{font-weight:700;flex:1;min-width:190px}
+  .meta{font-size:12px;color:var(--muted);display:block;font-weight:400;margin-top:2px}
+  audio{width:260px;max-width:100%;height:36px}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:13px}
+  th,td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#f0f3ff;font-size:12px;color:var(--muted)}
+  tr:last-child td{border-bottom:0}
+  code{background:#f1f3fb;padding:2px 6px;border-radius:6px;font-size:12px;color:#3150c9}
+  .note{background:#fffbe9;border:1px solid #ffe9a8;border-radius:12px;padding:13px 16px;font-size:13px;color:#7a5c00;margin:16px 0}
+  .pill{display:inline-block;background:#eaf8f0;color:#208452;border-radius:99px;padding:2px 9px;font-size:11px;font-weight:700}
+  .pill.paid{background:#f1f3fb;color:#63709a}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Alternatif suara Cimo · mendekati Kuon</h1>
+  <p class="sub">Klik putar satu per satu dan bandingkan dengan sampel asli. Semua klip memakai naskah yang sama persis, jadi tempo dan nadanya bisa dibandingkan langsung.</p>
+
+  <h2>1. Dengar perbandingannya</h2>
+
+  <div class="card">
+    <div class="row"><span class="tag orig">REFERENSI</span><span class="name">Kuon — Cheerful, Clear and Steady<span class="meta">ElevenLabs · 11,73 dtk · F0 ≈ 250 Hz · tempo ≈ 128 kata/menit</span></span><audio controls preload="none" src="00_Kuon_original.mp3"></audio></div>
+  </div>
+
+  <div class="card best">
+    <div class="row"><span class="tag">PALING MIRIP</span><span class="name">Gadis · rate +45%, pitch +15Hz <span class="pill">GRATIS</span><span class="meta">Microsoft Edge TTS · 11,78 dtk · F0 ≈ 254 Hz · cocok hampir tepat dengan tempo & tinggi Kuon</span></span><audio controls preload="none" src="06_Gadis_best_match.mp3"></audio></div>
+  </div>
+
+  <div class="card">
+    <div class="row"><span class="tag alt">ALTERNATIF</span><span class="name">Gadis · rate +35%, pitch +3Hz<span class="meta">Lebih santai, tetap cerah · 12,65 dtk · F0 ≈ 235 Hz</span></span><audio controls preload="none" src="04_Gadis_rate35_pitch3.mp3"></audio></div>
+  </div>
+
+  <div class="card">
+    <div class="row"><span class="tag alt">ALTERNATIF</span><span class="name">Gadis · rate +45%, pitch +4Hz<span class="meta">Tempo pas, nada sedikit lebih rendah · 11,78 dtk · F0 ≈ 239 Hz</span></span><audio controls preload="none" src="05_Gadis_rate45_pitch4.mp3"></audio></div>
+  </div>
+
+  <div class="card">
+    <div class="row"><span class="tag alt">ALTERNATIF</span><span class="name">Gadis · rate +10%, pitch +2Hz<span class="meta">Versi lebih pelan dan lembut · 15,50 dtk</span></span><audio controls preload="none" src="02_Gadis_cepat_ceria.mp3"></audio></div>
+  </div>
+
+  <div class="card">
+    <div class="row"><span class="tag alt">ALTERNATIF</span><span class="name">Gadis · bawaan<span class="meta">Default, paling netral tapi lebih lambat · 17,06 dtk</span></span><audio controls preload="none" src="01_Gadis_default.mp3"></audio></div>
+  </div>
+
+  <div class="card">
+    <div class="row"><span class="tag alt">BEDA GENDER</span><span class="name">Ardi · bawaan<span class="meta">Satu-satunya suara Indonesia lain di Edge TTS (pria) · 13,85 dtk</span></span><audio controls preload="none" src="03_Ardi_default.mp3"></audio></div>
+  </div>
+
+  <div class="note">Suara <b>Gadis</b> tersedia gratis di browser/Android lewat <code>id-ID-GadisNeural</code> dan bisa langsung dipanggil dari <code>speechSynthesis</code> — tidak perlu API key. Ini pengganti paling praktis untuk suara Cimo yang sekarang.</div>
+
+  <h2>1b. CIMO CUSTOM TERBARU — cepat, ceria, cerewet</h2>
+  <p class="sub" style="margin-top:-6px">Dua versi baru, berbeda dari "Cimo Custom Gentle" yang lama. Tempo dipercepat, nada disetel biar lebih hidup dan banyak "ngobrol".</p>
+
+  <div class="card best">
+    <div class="row"><span class="tag">PALING CEREWET</span><span class="name">Cimo Custom · SweetGirl<span class="meta">Base MiniMax SweetGirl 2.6 · tempo +15% · pitch +4% · brightness +3dB → F0 ≈ 296 Hz, 4,82 dtk. Nada tinggi, cepat, dan manis — cocok buat Cimo yang suka potong kata.</span></span><audio controls preload="none" src="Cimo_custom_cerewet_SweetGirl.mp3"></audio></div>
+  </div>
+
+  <div class="card">
+    <div class="row"><span class="tag">NASKAH CIMO</span><span class="name">Cimo Custom · Gadis<span class="meta">Naskah asli: <i>"Halo halo! Aku Cimo, yuk pilih mood-mu sekarang! Jangan bingung lagi, serahin ke aku aja, cepetan ya!"</i> · rate +55%, pitch +18Hz, diproses lagi → F0 ≈ 291 Hz, 6,87 dtk.</span></span><audio controls preload="none" src="Cimo_custom_cerewet_Gadis.mp3"></audio></div>
+  </div>
+
+  <h2>1c. Tujuh opsi Cimo Custom lagi — pilih sesuai mood kamu</h2>
+  <p class="sub" style="margin-top:-6px">Semua sudah dipercepat dan disetel ceria. Bedanya di "rasa": ada yang echo, ada yang paling nyaring, ada yang berbasis Kuon sendiri.</p>
+
+  <div class="card">
+    <div class="row"><span class="tag">CERIA</span><span class="name">Cimo Ceria Ringan<span class="meta">Gadis · rate +40%, pitch +12Hz + kompresi → F0 ≈ 281 Hz, 4,93 dtk. Ceria tapi masih enak didengar.</span></span><audio controls preload="none" src="Cimo_Ceria_Ringan.mp3"></audio></div>
+  </div>
+
+  <div class="card">
+    <div class="row"><span class="tag">CEREWET</span><span class="name">Cimo Cerewet Echo<span class="meta">Gadis · rate +55%, pitch +20Hz + echo halus → F0 ≈ 286 Hz, 4,73 dtk. Kesan "ngobrol terus" paling kuat.</span></span><audio controls preload="none" src="Cimo_Cerewet_Echo.mp3"></audio></div>
+  </div>
+
+  <div class="card">
+    <div class="row"><span class="tag">NGEBYEK</span><span class="name">Cimo Ngebyek<span class="meta">Gadis · rate +50%, pitch +14Hz + high-pass & EQ → F0 ≈ 278 Hz, 5,85 dtk. Lebih "ceria ngeyel".</span></span><audio controls preload="none" src="Cimo_Ngebyek.mp3"></audio></div>
+  </div>
+
+  <div class="card">
+    <div class="row"><span class="tag">IMUT</span><span class="name">Cimo Imut Tinggi<span class="meta">Gadis · rate +30%, pitch +25Hz → F0 ≈ 296 Hz, 5,65 dtk. Paling tinggi & paling "kecil".</span></span><audio controls preload="none" src="Cimo_Imut_Tinggi.mp3"></audio></div>
+  </div>
+
+  <div class="card">
+    <div class="row"><span class="tag">MANIS</span><span class="name">Cimo Manis Hangat<span class="meta">MiniMax SweetGirl 2.8 · tempo +18%, pitch +3% → F0 ≈ 271 Hz, 4,88 dtk. Hangat, cocok kalau Cimo lagi ngapenjin.</span></span><audio controls preload="none" src="Cimo_Manis_Hangat.mp3"></audio></div>
+  </div>
+
+  <div class="card">
+    <div class="row"><span class="tag">LEMBUT</span><span class="name">Cimo Lembut Ceria<span class="meta">MiniMax Gentle Girl 2.6 · tempo +15%, pitch +5% → F0 ≈ 276 Hz, 3,15 dtk. Versi lembut tapi tetap cepat.</span></span><audio controls preload="none" src="Cimo_Lembut_Ceria.mp3"></audio></div>
+  </div>
+
+  <div class="card">
+    <div class="row"><span class="tag">MIRIP KUON</span><span class="name">Cimo Kuon Turbo<span class="meta">Sampel Kuon asli · tempo +12%, pitch +4% → F0 ≈ 258 Hz, 10,48 dtk. Paling dekat ke referensi, tapi lebih hidup.</span></span><audio controls preload="none" src="Cimo_Kuon_Turbo.mp3"></audio></div>
+  </div>
+
+  <h2>2. MiniMax "Sweet Girl" — dengarkan ternyata seperti apa</h2>
+  <p class="sub" style="margin-top:-6px">Ini preview asli dari Voice ID <code>Minimax.speech-… .Indonesian_SweetGirl</code> (naskah contoh dari penyedia, bukan naskah Cimo). Ketiganya female Indonesia.</p>
+
+  <div class="card">
+    <div class="row"><span class="tag">02-TURBO</span><span class="name">Sweet Girl · speech-02-turbo<span class="meta">"Steady for live conversations" · 7,04 dtk · F0 ≈ 254 Hz — paling dekat dengan Kuon (250 Hz), terdengar manis & stabil</span></span><audio controls preload="none" src="SweetGirl_speech-02-turbo.mp3"></audio></div>
+  </div>
+
+  <div class="card">
+    <div class="row"><span class="tag">2.6-TURBO</span><span class="name">Sweet Girl · speech-2.6-turbo<span class="meta">"Rich for voice interfaces" · 5,56 dtk · F0 ≈ 286 Hz — paling cerah dan agak tinggi</span></span><audio controls preload="none" src="SweetGirl_speech-2.6-turbo.mp3"></audio></div>
+  </div>
+
+  <div class="card">
+    <div class="row"><span class="tag">2.8-TURBO</span><span class="name">Sweet Girl · speech-2.8-turbo<span class="meta">"Warm for customer service" · 5,78 dtk · F0 ≈ 262 Hz — hangat, paling "ramah" untuk Cimo</span></span><audio controls preload="none" src="SweetGirl_speech-2.8-turbo.mp3"></audio></div>
+  </div>
+
+  <div class="note">Karena file di atas adalah preview bawaan provider, tempo tidak bisa dibandingkan langsung dengan naskah Kuon. Untuk <b>menghasilkan naskah Cimo dengan Sweet Girl</b>, dibutuhkan API key MiniMax / Telnyx — jika kamu memilikinya, saya bisa generatekan semua 9 kalimat Cimo memakai voice ini.</div>
+
+  <h2>3. Rekomendasi lain yang ceria & imut (dengarkan)</h2>
+  <p class="sub" style="margin-top:-6px">Preview asli dari TTS For Free. Kata kuncinya <i>ceria</i>, <i>lembut</i>, <i>ekspresif</i> — bukan sekadar tinggi nadanya.</p>
+
+  <div class="card">
+    <div class="row"><span class="tag">CERIA</span><span class="name">Kak Sari — Dongeng Anak <span class="pill">GEMINI</span><span class="meta">Traits: Ceria · Lembut · Ekspresif · Indonesia · F0 ≈ 203 Hz. Suara kakak pencerita anak — paling "imut" secara karakter, meski nadanya lebih rendah dari Kuon. (12 dtk pertama)</span></span><audio controls preload="none" src="TF_KakSari_12s.mp3"></audio></div>
+  </div>
+
+  <div class="card">
+    <div class="row"><span class="tag">CERIA</span><span class="name">Putri — Narator YouTube <span class="pill">GEMINI</span><span class="meta">Traits: Jakarta · Ramah · Ceria · Informatif · F0 ≈ 205 Hz. Ngobrol santai khas anak muda Jakarta, cocok untuk Cimo. (12 dtk pertama)</span></span><audio controls preload="none" src="TF_Putri_12s.mp3"></audio></div>
+  </div>
+
+  <div class="card">
+    <div class="row"><span class="tag">CERAH</span><span class="name">Chirp 3 HD · Zephyr <span class="pill paid">GOOGLE</span><span class="meta"><code>id-ID-Chirp3-HD-Zephyr</code> · F0 ≈ 232 Hz — yang paling cerah & hidup di antara suara Chirp 3 HD Indonesia.</span></span><audio controls preload="none" src="TF_Chirp3-HD-Zephyr.mp3"></audio></div>
+  </div>
+
+  <div class="card">
+    <div class="row"><span class="tag">MANIS</span><span class="name">Charming Girl <span class="pill">MINIMAX</span><span class="meta"><code>speech-02-turbo.Indonesian_CharmingGirl</code> · F0 ≈ 195 Hz — "resonant for real-time calls", lebih kalem tapi tetap manis.</span></span><audio controls preload="none" src="Alt_CharmingGirl.mp3"></audio></div>
+  </div>
+
+  <div class="note">Ringkasan urutan "imut" menurut tinggi nada: <b>SweetGirl 2.6 (286 Hz) → SweetGirl 2.8 (262 Hz) → Gadis boost / SweetGirl 02 (254 Hz) → Kuon (250 Hz) → Zephyr (232 Hz) → Kak Sari & Putri (~204 Hz)</b>. Tapi karakter ceria juga soal intonasi, bukan hanya Hz — Kak Sari dan Putri patut didengar.</div>
+
+  <h2>4. Pilihan baru: yang lembut-imut & versi "Cimo custom"</h2>
+  <p class="sub" style="margin-top:-6px">Dari katalog lengkap 22 suara female Indonesia — ada yang belum muncul di bagian sebelumnya.</p>
+
+  <div class="card best">
+    <div class="row"><span class="tag">CIMO CUSTOM</span><span class="name">Gentle Girl · dipitch +6% <span class="pill">UNIK</span><span class="meta">Base: <code>Minimax.speech-02-turbo.Indonesian_GentleGirl</code> · F0 271 → 291 Hz, tempo tetap. Hasilnya lebih imut dari Gentle Girl asli, tapi tidak "chipmunk".</span></span><audio controls preload="none" src="Cimo_custom_gentle.mp3"></audio></div>
+  </div>
+
+  <div class="card">
+    <div class="row"><span class="tag">LEMBUT</span><span class="name">Gentle Girl · speech-02-turbo<span class="meta">"A cute and sweet, soft-spoken young adult female voice" · F0 ≈ 271 Hz — paling tinggi di keluarga Gentle Girl</span></span><audio controls preload="none" src="New_GentleGirl_02.mp3"></audio></div>
+  </div>
+
+  <div class="card">
+    <div class="row"><span class="tag">LEMBUT</span><span class="name">Gentle Girl · speech-2.6-turbo<span class="meta">F0 ≈ 262 Hz, lebih stabil & halus · cocok kalau Cimo bicara pelan</span></span><audio controls preload="none" src="New_GentleGirl_26.mp3"></audio></div>
+  </div>
+
+  <div class="card">
+    <div class="row"><span class="tag">CERIA</span><span class="name">Siti — Ad Narrator <span class="pill paid">TELNYX</span><span class="meta">Label resminya: <i>"Cheerful and optimistic adult female voice"</i> · F0 ≈ 221 Hz — ceria tapi lebih dewasa</span></span><audio controls preload="none" src="Alt_Telnyx_Ultra_b441c4fd-4910-4c55-ae56-f0291057e2cc.mp3"></audio></div>
+  </div>
+
+  <h2>5. Daftar alternatif lain yang nyata (bisa dipilih)</h2>
+  <table>
+    <tr><th>Voice</th><th>Platform</th><th>Kenapa mirip Kuon</th><th>Status</th></tr>
+    <tr><td><b>Gadis</b><br><code>id-ID-GadisNeural</code></td><td>Microsoft Edge / Azure TTS</td><td>Female Indonesia, cerah & jelas. Dengan <code>rate=+45%</code>, <code>pitch=+15Hz</code> hasilnya 11,78 dtk / 254 Hz vs Kuon 11,73 dtk / 250 Hz.</td><td><span class="pill">GRATIS</span></td></tr>
+    <tr><td><b>Sweet Girl</b><br><code>speech-02-turbo.Indonesian_SweetGirl</code> (juga 2.6 / 2.8)</td><td>MiniMax</td><td>Female Indonesia muda, "steady for live conversations" — paling dekat dengan deskripsi <i>Cheerful, Clear and Steady</i>.</td><td><span class="pill paid">API</span></td></tr>
+    <tr><td><b>Putri — Narator YouTube</b></td><td>Gemini TTS</td><td>Female Jakarta, "ramah, ceria, informatif" — cocok untuk Cimo yang ngobrol santai.</td><td><span class="pill paid">API</span></td></tr>
+    <tr><td><b>Aoede / Kore / Leda / Zephyr</b><br><code>id-ID-Chirp3-HD-…</code></td><td>Google Cloud TTS</td><td>Chirp 3 HD Indonesia female, ekspresif tapi tetap stabil; bisa diatur <code>speakingRate ≈ 1.1</code>.</td><td><span class="pill paid">API</span></td></tr>
+    <tr><td><b>Freya</b><br><code>jsCqWAovK2LkecY7zXl4</code></td><td>ElevenLabs Premade</td><td>Young American female, cerah & clear. Lewat model Multilingual v2 bisa bicara Indonesia.</td><td><span class="pill paid">API</span></td></tr>
+    <tr><td><b>Rachel</b><br><code>21m00Tcm4TlvDq8ikWAM</code></td><td>ElevenLabs Premade</td><td>Calm, clear female — paling "steady". Set <code>stability 0.5 · similarity 0.75</code> (sama seperti file Kuon).</td><td><span class="pill paid">API</span></td></tr>
+    <tr><td><b>Wavenet-A / Wavenet-D</b><br><code>id-ID-Wavenet-A/D</code></td><td>Google Cloud TTS</td><td>Female Indonesia, bersih dan mantap; lebih "narator" tapi sangat jelas.</td><td><span class="pill paid">API</span></td></tr>
+  </table>
+
+  <h2>6. Catatan penting</h2>
+  <p style="font-size:13px;color:var(--muted)">Kalau ingin <b>persis</b> sama Kuon, satu-satunya cara adalah memakai voice Kuon itu sendiri (atau clone dari file sampelnya di ElevenLabs). Semua voice di atas hanya <b>menyerupai</b> — yang paling dekat secara terukur adalah Gadis dengan pengaturan di atas. File asli Kuon ber-embed C2PA bukti dibuat oleh ElevenLabs, jadi hasil kloning dari sampel ini tetap perlu izin jika dipakai komersial.</p>
+</div>
+</body>
+</html>

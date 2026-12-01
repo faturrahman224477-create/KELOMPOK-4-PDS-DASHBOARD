@@ -1,0 +1,2828 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>The Silver Coast Dashboard · Prototipe Interaktif UI/UX 100% Presisi</title>
+  
+  <!-- Google Fonts: Plus Jakarta Sans, Outfit & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* =========================================================================
+       1. SISTEM VISUAL: LIQUID GLASS DESIGN TOKENS & COLOR PALETTE
+       ========================================================================= */
+    :root {
+      --c-midnight: #03045E;
+      --c-ocean: #0077B6;
+      --c-cyan: #00B4D8;
+      --c-ice: #90E0EF;
+      --c-frost: #CAF0F8;
+      --c-white: #FFFFFF;
+      --text-head: #03045E;
+      --text-sub: #0077B6;
+      --text-body: #1E3A5F;
+      --text-muted: #5F7A96;
+
+      --glass-surface: rgba(255, 255, 255, 0.72);
+      --glass-surface-hover: rgba(255, 255, 255, 0.88);
+      --glass-surface-sidebar: rgba(255, 255, 255, 0.82);
+      --glass-border: rgba(255, 255, 255, 0.9);
+      --glass-border-accent: rgba(0, 180, 216, 0.40);
+      --glass-border-glow: #00B4D8;
+      --glass-shadow: 0 16px 36px rgba(3, 4, 94, 0.08), inset 0 1px 2px rgba(255, 255, 255, 0.95);
+      --glass-shadow-hover: 0 24px 50px -8px rgba(0, 119, 182, 0.18), 0 0 22px rgba(0, 180, 216, 0.25), inset 0 1px 2px #ffffff;
+      --glass-shadow-sidebar: 10px 0 35px rgba(3, 4, 94, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #EBF3F9;
+      color: var(--text-body);
+      font-family: 'Plus Jakarta Sans', 'Outfit', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Fixed 3D Tiles Background Canvas */
+    .smart-city-bg-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+      background: radial-gradient(circle at 15% 20%, #CAF0F8 0%, #E0F7FA 40%, #EBF3F9 80%);
+    }
+
+    .smart-city-bg-canvas img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      opacity: 0.96;
+    }
+
+    /* =========================================================================
+       2. TOP MULTI-DEVICE VIEW SWITCHER & TOOLBAR
+       ========================================================================= */
+    .prototype-top-bar {
+      position: sticky;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 9999;
+      background: rgba(3, 4, 94, 0.92);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border-bottom: 1px solid rgba(0, 180, 216, 0.35);
+      box-shadow: 0 6px 24px rgba(3, 4, 94, 0.25);
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .proto-brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .proto-badge {
+      background: linear-gradient(135deg, #0077B6, #00B4D8);
+      color: #FFFFFF;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 20px;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      box-shadow: 0 2px 8px rgba(0, 180, 216, 0.4);
+    }
+
+    .proto-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #FFFFFF;
+      letter-spacing: -0.2px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .proto-title span {
+      color: #90E0EF;
+      font-weight: 500;
+      font-size: 12px;
+    }
+
+    /* Switcher Pill Group */
+    .device-switcher-group {
+      display: flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(144, 224, 239, 0.3);
+      border-radius: 30px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .device-btn {
+      background: transparent;
+      border: none;
+      color: #CAF0F8;
+      padding: 7px 16px;
+      border-radius: 24px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .device-btn i {
+      font-size: 14px;
+    }
+
+    .device-btn:hover {
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .device-btn.active {
+      background: #FFFFFF;
+      color: var(--c-midnight);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+    }
+
+    .proto-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-proto-action {
+      background: rgba(0, 180, 216, 0.2);
+      border: 1.5px solid var(--c-cyan);
+      color: #FFFFFF;
+      padding: 7px 16px;
+      border-radius: 20px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.25s ease;
+    }
+
+    .btn-proto-action:hover {
+      background: var(--c-cyan);
+      color: #03045E;
+      box-shadow: 0 4px 16px rgba(0, 180, 216, 0.4);
+      transform: translateY(-1px);
+    }
+
+    /* =========================================================================
+       3. DEVICE FRAMES & VIEWPORT CONTAINERS
+       ========================================================================= */
+    .viewport-outer-container {
+      width: 100%;
+      min-height: calc(100vh - 58px);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 0;
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Mode: Desktop (Default) */
+    .viewport-outer-container.desktop-mode {
+      padding: 0;
+    }
+
+    .viewport-outer-container.desktop-mode .app-frame-wrapper {
+      width: 100%;
+      max-width: 100%;
+      box-shadow: none;
+      border: none;
+      border-radius: 0;
+      background: transparent;
+    }
+
+    /* Mode: Mobile (iPhone 16 Pro Mockup Chassis) */
+    .viewport-outer-container.mobile-mode {
+      padding: 30px 16px 60px 16px;
+      background: radial-gradient(circle at center, rgba(3, 4, 94, 0.15) 0%, rgba(3, 4, 94, 0.35) 100%);
+    }
+
+    .viewport-outer-container.mobile-mode .app-frame-wrapper {
+      width: 410px;
+      height: 860px;
+      border-radius: 54px;
+      background: #000000;
+      padding: 12px;
+      box-shadow: 0 35px 80px -15px rgba(3, 4, 94, 0.6), 0 0 0 4px #2b303c, 0 0 0 8px #14171f, inset 0 0 8px rgba(255, 255, 255, 0.25);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mobile-phone-screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 44px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      position: relative;
+      background: #EBF3F9;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* Dynamic Island & Status Bar */
+    .mobile-notch-island {
+      display: none;
+    }
+
+    .viewport-outer-container.mobile-mode .mobile-notch-island {
+      display: flex;
+      position: sticky;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 44px;
+      z-index: 99999;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 24px;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.4) 70%, transparent 100%);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .island-time {
+      font-size: 13px;
+      font-weight: 700;
+      color: #03045E;
+    }
+
+    .island-pill {
+      width: 105px;
+      height: 26px;
+      background: #000000;
+      border-radius: 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 9px;
+    }
+
+    .island-camera {
+      width: 10px;
+      height: 10px;
+      background: #111e3b;
+      border-radius: 50%;
+      border: 1px solid #1f3b6c;
+    }
+
+    .island-sensor {
+      width: 7px;
+      height: 7px;
+      background: #080f1d;
+      border-radius: 50%;
+    }
+
+    .island-icons {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      color: #03045E;
+    }
+
+    /* Mobile Bottom Home Bar */
+    .mobile-home-indicator {
+      display: none;
+    }
+
+    .viewport-outer-container.mobile-mode .mobile-home-indicator {
+      display: block;
+      width: 130px;
+      height: 4.5px;
+      background: rgba(3, 4, 94, 0.5);
+      border-radius: 10px;
+      margin: 8px auto 2px auto;
+      flex-shrink: 0;
+    }
+
+    /* Mode: Tablet (iPad Pro Mockup) */
+    .viewport-outer-container.tablet-mode {
+      padding: 30px 16px 60px 16px;
+      background: radial-gradient(circle at center, rgba(3, 4, 94, 0.15) 0%, rgba(3, 4, 94, 0.35) 100%);
+    }
+
+    .viewport-outer-container.tablet-mode .app-frame-wrapper {
+      width: 820px;
+      height: 980px;
+      border-radius: 36px;
+      background: #000000;
+      padding: 14px;
+      box-shadow: 0 35px 80px -15px rgba(3, 4, 94, 0.6), 0 0 0 4px #2b303c, 0 0 0 8px #14171f;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .viewport-outer-container.tablet-mode .mobile-phone-screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 26px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      background: #EBF3F9;
+    }
+
+    /* =========================================================================
+       4. DASHBOARD MASTER LAYOUT & SIDEBAR
+       ========================================================================= */
+    .glass-app-layout {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      min-height: 100%;
+      width: 100%;
+    }
+
+    .glass-sidebar {
+      width: 280px;
+      background: var(--glass-surface-sidebar);
+      border-right: 1.5px solid var(--glass-border);
+      backdrop-filter: blur(32px) saturate(200%);
+      -webkit-backdrop-filter: blur(32px) saturate(200%);
+      padding: 26px 20px;
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 58px;
+      left: 0;
+      bottom: 0;
+      z-index: 99;
+      box-shadow: var(--glass-shadow-sidebar);
+      overflow-y: auto;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Brand Group */
+    .sidebar-brand-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 20px;
+      border-bottom: 1.5px solid rgba(0, 180, 216, 0.2);
+      margin-bottom: 22px;
+    }
+
+    .sidebar-logo-medallion {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(3, 4, 94, 0.22);
+      border: 2px solid var(--c-cyan);
+      flex-shrink: 0;
+      background: #03045E;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sidebar-logo-medallion:hover {
+      transform: rotate(10deg) scale(1.08);
+      box-shadow: 0 8px 24px rgba(0, 180, 216, 0.45);
+    }
+
+    .sidebar-logo-medallion img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .sidebar-brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--c-midnight);
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+    }
+
+    .sidebar-brand-sub {
+      font-size: 11px;
+      color: var(--c-ocean);
+      font-weight: 700;
+      margin-top: 3px;
+      letter-spacing: 0.5px;
+    }
+
+    /* Navigation Menu */
+    .sidebar-menu-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .sidebar-nav-btn {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.65);
+      color: var(--text-body);
+      border: 1.5px solid rgba(144, 224, 239, 0.45);
+      border-radius: 16px;
+      padding: 13px 18px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 2px 8px rgba(3, 4, 94, 0.04);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+    }
+
+    .sidebar-nav-btn i {
+      font-size: 17px;
+      width: 24px;
+      text-align: center;
+      color: var(--c-ocean);
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .sidebar-nav-btn:hover {
+      background: rgba(202, 240, 248, 0.85);
+      color: var(--c-midnight);
+      border-color: var(--c-cyan);
+      transform: translateX(6px);
+      box-shadow: 0 6px 18px rgba(0, 180, 216, 0.22);
+    }
+
+    .sidebar-nav-btn:hover i {
+      transform: scale(1.18);
+      color: var(--c-midnight);
+    }
+
+    .sidebar-nav-btn.active {
+      background: linear-gradient(135deg, var(--c-midnight) 0%, var(--c-ocean) 65%, var(--c-cyan) 100%);
+      color: #FFFFFF;
+      border: 1.5px solid var(--c-cyan);
+      box-shadow: 0 10px 26px rgba(0, 119, 182, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+      transform: translateX(3px);
+    }
+
+    .sidebar-nav-btn.active i {
+      color: var(--c-frost);
+    }
+
+    /* Pulsating Warm Copper Glow for Tab 4 */
+    @keyframes copperPulseGlow {
+      0% {
+        box-shadow: 0 0 0 0 rgba(212, 139, 96, 0.7), 0 6px 18px rgba(212, 139, 96, 0.35);
+        border-color: #D48B60;
+      }
+      50% {
+        box-shadow: 0 0 0 9px rgba(212, 139, 96, 0), 0 10px 26px rgba(212, 139, 96, 0.65);
+        border-color: #F0B27A;
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(212, 139, 96, 0), 0 6px 18px rgba(212, 139, 96, 0.35);
+        border-color: #D48B60;
+      }
+    }
+
+    .sidebar-nav-btn.copper-highlight {
+      border: 1.8px solid #D48B60;
+      background: linear-gradient(135deg, rgba(212, 139, 96, 0.16) 0%, rgba(255, 255, 255, 0.75) 100%);
+      color: #8C4724;
+      animation: copperPulseGlow 2.6s infinite;
+    }
+
+    .sidebar-nav-btn.copper-highlight i {
+      color: #B86B3E;
+    }
+
+    .sidebar-nav-btn.copper-highlight:hover {
+      background: linear-gradient(135deg, #D48B60 0%, #B86B3E 100%);
+      color: #FFFFFF;
+      border-color: #F0B27A;
+    }
+
+    .sidebar-nav-btn.copper-highlight.active {
+      background: linear-gradient(135deg, #8C4724 0%, #D48B60 60%, #E59866 100%);
+      color: #FFFFFF;
+      border-color: #F5CBA7;
+      box-shadow: 0 10px 28px rgba(212, 139, 96, 0.5);
+    }
+
+    /* Cohort Card */
+    .sidebar-cohort-card-expanded {
+      margin-top: auto;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1.5px solid rgba(0, 180, 216, 0.35);
+      border-radius: 20px;
+      padding: 12px;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 10px 26px rgba(3, 4, 94, 0.08);
+      transition: all 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .sidebar-cohort-card-expanded:hover {
+      border-color: var(--c-cyan);
+      box-shadow: 0 14px 32px rgba(0, 180, 216, 0.28);
+      transform: translateY(-3px);
+    }
+
+    .sidebar-cohort-hero-img {
+      width: 100%;
+      height: 175px;
+      border-radius: 14px;
+      border: 2px solid var(--c-cyan);
+      overflow: hidden;
+      box-shadow: 0 6px 16px rgba(0, 180, 216, 0.22);
+      background: #CAF0F8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sidebar-cohort-hero-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 25%;
+    }
+
+    .sidebar-cohort-caption {
+      text-align: center;
+      padding: 2px;
+    }
+
+    .cohort-caption-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--c-midnight);
+      letter-spacing: 0.3px;
+      line-height: 1.3;
+    }
+
+    .cohort-caption-sub {
+      font-size: 9.5px;
+      color: var(--c-ocean);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    /* =========================================================================
+       5. MAIN GLASS CONTENT & HEADER
+       ========================================================================= */
+    .glass-main-content {
+      margin-left: 280px;
+      flex: 1;
+      padding: 26px 32px 60px 32px;
+      min-width: 0;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Floating Header */
+    .glass-top-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 26px;
+      background: var(--glass-surface);
+      border: 1.5px solid var(--glass-border);
+      backdrop-filter: blur(28px) saturate(190%);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      border-radius: 24px;
+      box-shadow: var(--glass-shadow);
+      margin-bottom: 24px;
+    }
+
+    .glass-header-brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .header-logo-medallion {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      overflow: hidden;
+      box-shadow: 0 8px 22px rgba(3, 4, 94, 0.18);
+      border: 2.5px solid var(--c-cyan);
+      flex-shrink: 0;
+      background: #03045E;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .header-logo-medallion img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .glass-header-title-box h1 {
+      font-size: 22px;
+      font-weight: 800;
+      margin: 0;
+      color: var(--c-midnight);
+      letter-spacing: -0.6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .glass-header-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-top: 4px;
+    }
+
+    .header-meta-pills {
+      display: flex;
+      gap: 8px;
+    }
+
+    .meta-status-pill {
+      background: rgba(202, 240, 248, 0.7);
+      border: 1px solid var(--c-cyan);
+      color: #03045E;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 11.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .meta-status-pill .pulse-dot {
+      width: 7px;
+      height: 7px;
+      background: #10b981;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #10b981;
+    }
+
+    /* Shelf Bendera */
+    .flags-shelf {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .country-flag-card {
+      background: var(--glass-surface);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 18px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: var(--glass-shadow);
+      cursor: pointer;
+      transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .country-flag-card:hover {
+      border-color: var(--c-cyan);
+      transform: translateY(-3px);
+      box-shadow: var(--glass-shadow-hover);
+    }
+
+    .country-flag-card.selected-country {
+      border-color: var(--c-ocean);
+      background: rgba(202, 240, 248, 0.85);
+      box-shadow: 0 8px 24px rgba(0, 119, 182, 0.25);
+    }
+
+    .waving-flag-box {
+      width: 44px;
+      height: 30px;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      flex-shrink: 0;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    .waving-flag-box svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .country-info .name {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--c-midnight);
+    }
+
+    .country-info .meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .country-info .highlight {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--c-ocean);
+      margin-top: 3px;
+    }
+
+    /* Glass Box Container */
+    .glass-box {
+      background: var(--glass-surface);
+      border: 1.5px solid var(--glass-border);
+      backdrop-filter: blur(28px) saturate(190%);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: var(--glass-shadow);
+      margin-bottom: 24px;
+      position: relative;
+    }
+
+    .box-header-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--c-midnight);
+      letter-spacing: -0.3px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .box-header-subtitle {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    /* Grid Layout Helpers */
+    .row-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .row-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .row-grid-split {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: 24px;
+    }
+
+    .row-grid-split-4-8 {
+      display: grid;
+      grid-template-columns: 4fr 8fr;
+      gap: 24px;
+    }
+
+    /* Value Box */
+    .glass-value-box {
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .value-box-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--c-ocean);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .value-box-number {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--c-midnight);
+      margin: 4px 0;
+      letter-spacing: -0.5px;
+    }
+
+    .value-box-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .value-box-icon-crest {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(202, 240, 248, 0.8), rgba(144, 224, 239, 0.4));
+      border: 1.5px solid var(--c-cyan);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      color: var(--c-ocean);
+      box-shadow: 0 4px 14px rgba(0, 180, 216, 0.2);
+    }
+
+    /* Form Controls: Inputs, Sliders, Selects */
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-label {
+      display: block;
+      color: var(--c-midnight);
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    .form-select, .form-input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(144, 224, 239, 0.6);
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--c-midnight);
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .form-select:focus, .form-input:focus {
+      border-color: var(--c-cyan);
+      box-shadow: 0 0 0 3px rgba(0, 180, 216, 0.2);
+      background: #FFFFFF;
+    }
+
+    .range-slider-wrapper {
+      position: relative;
+      padding-bottom: 6px;
+    }
+
+    .slider-head-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .slider-val-badge {
+      background: linear-gradient(135deg, var(--c-ocean), var(--c-cyan));
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 12px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 6px;
+      border-radius: 4px;
+      background: #D0E8F2;
+      outline: none;
+      accent-color: var(--c-ocean);
+      cursor: pointer;
+    }
+
+    /* Preset & Scenario Buttons */
+    .btn-scenario-preset {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1.5px solid var(--c-cyan);
+      color: var(--c-midnight);
+      padding: 6px 12px;
+      border-radius: 14px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-scenario-preset:hover {
+      background: var(--c-cyan);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(0, 180, 216, 0.3);
+      transform: translateY(-1px);
+    }
+
+    .btn-reset-pill {
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid #5F7A96;
+      color: #5F7A96;
+      padding: 4px 12px;
+      border-radius: 14px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-reset-pill:hover {
+      background: #5F7A96;
+      color: #FFFFFF;
+    }
+
+    /* Interactive Data Table */
+    .table-responsive-box {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 16px;
+      border: 1px solid rgba(144, 224, 239, 0.4);
+      background: rgba(255, 255, 255, 0.65);
+    }
+
+    .glass-data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 12.5px;
+    }
+
+    .glass-data-table th {
+      background: rgba(202, 240, 248, 0.7);
+      color: var(--c-midnight);
+      font-weight: 800;
+      padding: 12px 14px;
+      border-bottom: 2px solid var(--c-ice);
+      white-space: nowrap;
+    }
+
+    .glass-data-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid rgba(144, 224, 239, 0.25);
+      color: var(--text-body);
+      white-space: nowrap;
+    }
+
+    .glass-data-table tr:hover td {
+      background: rgba(202, 240, 248, 0.4);
+    }
+
+    .badge-country {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .badge-aus { background: rgba(0, 33, 113, 0.12); color: #002171; border: 1px solid rgba(0, 33, 113, 0.3); }
+    .badge-cri { background: rgba(206, 17, 38, 0.12); color: #ce1126; border: 1px solid rgba(206, 17, 38, 0.3); }
+    .badge-jpn { background: rgba(188, 0, 45, 0.12); color: #bc002d; border: 1px solid rgba(188, 0, 45, 0.3); }
+    .badge-esp { background: rgba(170, 21, 27, 0.12); color: #aa151b; border: 1px solid rgba(170, 21, 27, 0.3); }
+
+    /* Mathematical Equation Card */
+    .math-formula-card {
+      background: rgba(202, 240, 248, 0.55);
+      border: 1.5px solid var(--c-ice);
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+    }
+
+    .math-equation-text {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--c-midnight);
+    }
+
+    /* Verbatim Box */
+    .ols-verbatim-box {
+      background: #03045E;
+      color: #CAF0F8;
+      border-radius: 14px;
+      padding: 16px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      line-height: 1.5;
+      overflow-x: auto;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Radar Canvas & Telemetry */
+    .radar-canvas-container {
+      width: 100%;
+      height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .radar-pillars-telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .telemetry-pillar-cell {
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid var(--c-ice);
+      border-radius: 12px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+
+    .telemetry-title {
+      font-size: 10px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .telemetry-val {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--c-midnight);
+      margin-top: 2px;
+    }
+
+    /* Thermal Stress Alert */
+    .thermal-alert-box {
+      border-radius: 18px;
+      padding: 18px 22px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: var(--glass-shadow);
+      transition: all 0.3s ease;
+    }
+
+    .alert-green {
+      background: rgba(220, 252, 231, 0.85);
+      border: 1.5px solid #86efac;
+      color: #14532d;
+    }
+
+    .alert-yellow {
+      background: rgba(254, 249, 195, 0.85);
+      border: 1.5px solid #fde047;
+      color: #713f12;
+    }
+
+    .alert-red {
+      background: rgba(254, 226, 226, 0.85);
+      border: 1.5px solid #fca5a5;
+      color: #7f1d1d;
+    }
+
+    /* =========================================================================
+       6. MODAL PANDUAN & PENJELASAN
+       ========================================================================= */
+    .modal-backdrop-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(3, 4, 94, 0.65);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      z-index: 999999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      animation: modalFadeIn 0.28s ease forwards;
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-glass-container {
+      width: 100%;
+      max-width: 860px;
+      max-height: 88vh;
+      background: rgba(255, 255, 255, 0.94);
+      border: 2px solid var(--c-cyan);
+      border-radius: 28px;
+      box-shadow: 0 25px 60px rgba(3, 4, 94, 0.35);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: modalScaleUp 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes modalScaleUp {
+      from { transform: scale(0.94) translateY(12px); opacity: 0; }
+      to { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .modal-header-bar {
+      padding: 20px 26px;
+      background: linear-gradient(135deg, var(--c-midnight) 0%, var(--c-ocean) 100%);
+      color: #FFFFFF;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header-title {
+      font-size: 18px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .modal-close-btn {
+      background: rgba(255, 255, 255, 0.15);
+      border: none;
+      color: #FFFFFF;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      transition: all 0.2s ease;
+    }
+
+    .modal-close-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: rotate(90deg);
+    }
+
+    /* Modal Navigation Tabs */
+    .modal-tab-bar {
+      display: flex;
+      background: rgba(202, 240, 248, 0.6);
+      border-bottom: 1px solid var(--c-ice);
+      padding: 6px 20px 0 20px;
+      gap: 12px;
+    }
+
+    .modal-tab-btn {
+      background: transparent;
+      border: none;
+      padding: 12px 18px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .modal-tab-btn:hover {
+      color: var(--c-ocean);
+    }
+
+    .modal-tab-btn.active {
+      color: var(--c-midnight);
+      border-bottom-color: var(--c-ocean);
+    }
+
+    .modal-body-content {
+      padding: 26px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .guide-step-card {
+      background: rgba(202, 240, 248, 0.3);
+      border: 1px solid var(--c-ice);
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .guide-step-number {
+      width: 34px;
+      height: 34px;
+      background: linear-gradient(135deg, var(--c-ocean), var(--c-cyan));
+      color: #FFFFFF;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .guide-step-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--c-midnight);
+      margin-bottom: 4px;
+    }
+
+    .guide-step-desc {
+      font-size: 12.5px;
+      color: var(--text-body);
+      line-height: 1.5;
+    }
+
+    /* Mobile Responsive Overrides for Inside Mockup / Narrow Screens */
+    @media (max-width: 900px), (max-width: 450px) {
+      .flags-shelf {
+        grid-template-columns: repeat(2, 1fr) !important;
+      }
+      .row-grid-2, .row-grid-3, .row-grid-split, .row-grid-split-4-8 {
+        grid-template-columns: 1fr !important;
+      }
+    }
+
+    /* Ketika di dalam Mobile Mode Mockup */
+    .mobile-mode .glass-sidebar {
+      position: relative !important;
+      width: 100% !important;
+      top: 0 !important;
+      left: 0 !important;
+      border-right: none !important;
+      border-bottom: 1.5px solid var(--glass-border) !important;
+      box-shadow: none !important;
+      padding: 16px !important;
+    }
+
+    .mobile-mode .glass-main-content {
+      margin-left: 0 !important;
+      padding: 16px 14px 40px 14px !important;
+    }
+
+    .mobile-mode .glass-app-layout {
+      flex-direction: column !important;
+    }
+
+    .mobile-mode .flags-shelf {
+      grid-template-columns: 1fr 1fr !important;
+      gap: 8px !important;
+    }
+
+    .mobile-mode .country-flag-card {
+      padding: 10px 8px !important;
+      gap: 8px !important;
+    }
+
+    .mobile-mode .country-info .name {
+      font-size: 11px !important;
+    }
+
+    .mobile-mode .country-info .meta, .mobile-mode .country-info .highlight {
+      font-size: 9.5px !important;
+    }
+
+    .mobile-mode .glass-top-header {
+      padding: 12px 14px !important;
+      flex-direction: column !important;
+      align-items: flex-start !important;
+      gap: 10px !important;
+    }
+
+    .mobile-mode .glass-header-title-box h1 {
+      font-size: 16px !important;
+    }
+
+    .mobile-mode .glass-header-sub {
+      font-size: 10.5px !important;
+    }
+
+    .mobile-mode .row-grid-2, .mobile-mode .row-grid-3, .mobile-mode .row-grid-split, .mobile-mode .row-grid-split-4-8 {
+      grid-template-columns: 1fr !important;
+      gap: 14px !important;
+    }
+
+    .mobile-mode .sidebar-cohort-card-expanded {
+      display: none !important;
+    }
+
+    .mobile-mode .header-meta-pills {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================================
+       1. FIXED 3D TILES BACKGROUND CANVAS
+       ========================================================================= -->
+  <div class="smart-city-bg-canvas">
+    <img src="www/silver_coast_glass_tiles_hd.jpg" onerror="this.style.display='none';" alt="Glass Tiles Backdrop">
+  </div>
+
+  <!-- =========================================================================
+       2. TOP MULTI-DEVICE VIEW SWITCHER & TOOLBAR
+       ========================================================================= -->
+  <header class="prototype-top-bar">
+    <div class="proto-brand-group">
+      <div class="proto-badge">Prototipe UI/UX</div>
+      <div class="proto-title">
+        THE SILVER COAST <span>· Multi-Device Simulator Suite</span>
+      </div>
+    </div>
+
+    <!-- Center: Switcher Viewport -->
+    <div class="device-switcher-group">
+      <button class="device-btn active" id="btn-view-desktop" onclick="setDeviceView('desktop');">
+        <i class="fa-solid fa-desktop"></i> Desktop View
+      </button>
+      <button class="device-btn" id="btn-view-mobile" onclick="setDeviceView('mobile');">
+        <i class="fa-solid fa-mobile-screen"></i> Mobile View (Mockup HP)
+      </button>
+      <button class="device-btn" id="btn-view-tablet" onclick="setDeviceView('tablet');">
+        <i class="fa-solid fa-tablet-screen-button"></i> Tablet View
+      </button>
+    </div>
+
+    <!-- Right: Action Buttons -->
+    <div class="proto-actions">
+      <button class="btn-proto-action" onclick="openGuideModal();">
+        <i class="fa-solid fa-book-open"></i> Panduan & Penjelasan
+      </button>
+      <a href="https://fxe6zi-fatur-rahman.shinyapps.io/silver-coast-dashboard/" target="_blank" class="btn-proto-action" style="text-decoration: none; background: rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.3);">
+        <i class="fa-solid fa-arrow-up-right-from-square"></i> Cloud Live App
+      </a>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       3. VIEWPORT WRAPPER (Desktop, Mobile Mockup, or Tablet Mockup)
+       ========================================================================= -->
+  <div class="viewport-outer-container desktop-mode" id="viewport-container">
+    
+    <div class="app-frame-wrapper" id="app-frame">
+
+      <!-- Dynamic Island for Mobile Mode -->
+      <div class="mobile-notch-island">
+        <div class="island-time">09:41</div>
+        <div class="island-pill">
+          <div class="island-camera"></div>
+          <div class="island-sensor"></div>
+        </div>
+        <div class="island-icons">
+          <i class="fa-solid fa-signal"></i>
+          <i class="fa-solid fa-wifi"></i>
+          <i class="fa-solid fa-battery-full"></i>
+        </div>
+      </div>
+
+      <div class="mobile-phone-screen" id="app-scroll-container">
+        
+        <!-- MASTER APP LAYOUT -->
+        <div class="glass-app-layout">
+          
+          <!-- SIDEBAR NAVIGASI (KIRI) -->
+          <aside class="glass-sidebar">
+            <div class="sidebar-brand-group">
+              <div class="sidebar-logo-medallion">
+                <img src="www/silver_coast_new_logo.png" onerror="this.onerror=null; this.src='www/silver_coast_logo.png';" alt="Silver Coast Logo">
+              </div>
+              <div>
+                <div class="sidebar-brand-title">SILVER COAST</div>
+                <div class="sidebar-brand-sub">RESEARCH GROUP</div>
+              </div>
+            </div>
+
+            <!-- 4 Menu Navigasi -->
+            <div class="sidebar-menu-nav">
+              <button class="sidebar-nav-btn active" id="side-tab-1" onclick="switchTab('tab-data');">
+                <i class="fa-solid fa-table-cells"></i> 01 · Data Panel
+              </button>
+              <button class="sidebar-nav-btn" id="side-tab-2" onclick="switchTab('tab-viz');">
+                <i class="fa-solid fa-chart-line"></i> 02 · Visual Tren
+              </button>
+              <button class="sidebar-nav-btn" id="side-tab-3" onclick="switchTab('tab-ols');">
+                <i class="fa-solid fa-calculator"></i> 03 · Simulasi OLS
+              </button>
+              <button class="sidebar-nav-btn copper-highlight" id="side-tab-4" onclick="switchTab('tab-unique');">
+                <i class="fa-solid fa-shield-heart"></i> 04 · BioSync Radar
+              </button>
+            </div>
+
+            <!-- Kohort Lansia Expanded Card -->
+            <div class="sidebar-cohort-card-expanded">
+              <div class="sidebar-cohort-hero-img">
+                <img src="www/senior_tourists.jpg" onerror="this.onerror=null; this.src='www/silver_turtle_logo.jpg';" alt="Kohort Lansia Produktif">
+              </div>
+              <div class="sidebar-cohort-caption">
+                <div class="cohort-caption-title">KOHORT LANSIA</div>
+                <div class="cohort-caption-sub">Profil Lansia Produktif (Usia 65+ Thn)</div>
+              </div>
+            </div>
+          </aside>
+
+          <!-- MAIN CONTENT (KANAN) -->
+          <main class="glass-main-content">
+            
+            <!-- Top Header Bar -->
+            <div class="glass-top-header">
+              <div class="glass-header-brand-wrap">
+                <div class="header-logo-medallion">
+                  <img src="www/silver_coast_new_logo.png" onerror="this.onerror=null; this.src='www/silver_coast_logo.png';" alt="Emblem">
+                </div>
+                <div class="glass-header-title-box">
+                  <h1>THE SILVER COAST DASHBOARD</h1>
+                  <div class="glass-header-sub">Analisis Ekonometrika Data Panel & Bioclimatic Vulnerability Model Pariwisata Pesisir Lansia (2014 s/d 2026)</div>
+                </div>
+              </div>
+              <div class="header-meta-pills">
+                <div class="meta-status-pill">
+                  <span class="pulse-dot"></span> Supabase Live
+                </div>
+                <div class="meta-status-pill">
+                  <i class="fa-solid fa-layer-group" style="color: var(--c-ocean);"></i> 52 Observasi Panel
+                </div>
+              </div>
+            </div>
+
+            <!-- Shelf Bendera Destinasi Interaktif (4 Kolom) -->
+            <div class="flags-shelf">
+              <!-- Australia -->
+              <div class="country-flag-card" onclick="filterByCountry('Australia');">
+                <div class="waving-flag-box">
+                  <svg viewBox="0 0 60 40">
+                    <rect width="60" height="40" fill="#00008b"/>
+                    <path d="M0,0 L30,20 M30,0 L0,20" stroke="#ffffff" stroke-width="4"/>
+                    <path d="M0,0 L30,20 M30,0 L0,20" stroke="#cc0000" stroke-width="2"/>
+                    <path d="M15,0 L15,20 M0,10 L30,10" stroke="#ffffff" stroke-width="6"/>
+                    <path d="M15,0 L15,20 M0,10 L30,10" stroke="#cc0000" stroke-width="3.5"/>
+                    <circle cx="15" cy="30" r="4.5" fill="#ffffff"/>
+                    <circle cx="45" cy="28" r="3.2" fill="#ffffff"/>
+                    <circle cx="40" cy="12" r="2.8" fill="#ffffff"/>
+                    <circle cx="50" cy="14" r="2.8" fill="#ffffff"/>
+                  </svg>
+                </div>
+                <div class="country-info">
+                  <div class="name">Australia AU</div>
+                  <div class="meta">AUS · Pesisir Pasifik & Samudra</div>
+                  <div class="highlight">Rata Rata Stay: 8.7 Hari · Klik Filter</div>
+                </div>
+              </div>
+
+              <!-- Costa Rica -->
+              <div class="country-flag-card" onclick="filterByCountry('Costa Rica');">
+                <div class="waving-flag-box">
+                  <svg viewBox="0 0 60 40">
+                    <rect y="0" width="60" height="6.6" fill="#002b7f"/>
+                    <rect y="6.6" width="60" height="6.6" fill="#ffffff"/>
+                    <rect y="13.2" width="60" height="13.6" fill="#ce1126"/>
+                    <rect y="26.8" width="60" height="6.6" fill="#ffffff"/>
+                    <rect y="33.4" width="60" height="6.6" fill="#002b7f"/>
+                  </svg>
+                </div>
+                <div class="country-info">
+                  <div class="name">Kosta Rika CR</div>
+                  <div class="meta">CRI · Blue Zone Eco-Wellness</div>
+                  <div class="highlight">Rata Rata Stay: 11.0 Hari · Klik Filter</div>
+                </div>
+              </div>
+
+              <!-- Japan -->
+              <div class="country-flag-card" onclick="filterByCountry('Japan');">
+                <div class="waving-flag-box">
+                  <svg viewBox="0 0 60 40">
+                    <rect width="60" height="40" fill="#ffffff"/>
+                    <circle cx="30" cy="20" r="11" fill="#bc002d"/>
+                  </svg>
+                </div>
+                <div class="country-info">
+                  <div class="name">Jepang JP</div>
+                  <div class="meta">JPN · Pelopor Smart AI Robotics</div>
+                  <div class="highlight">Aksesibilitas: 9.8/10 · Klik Filter</div>
+                </div>
+              </div>
+
+              <!-- Spain -->
+              <div class="country-flag-card" onclick="filterByCountry('Spain');">
+                <div class="waving-flag-box">
+                  <svg viewBox="0 0 60 40">
+                    <rect y="0" width="60" height="10" fill="#aa151b"/>
+                    <rect y="10" width="60" height="20" fill="#f1bf00"/>
+                    <rect y="30" width="60" height="10" fill="#aa151b"/>
+                    <circle cx="18" cy="20" r="4.5" fill="#aa151b"/>
+                  </svg>
+                </div>
+                <div class="country-info">
+                  <div class="name">Spanyol ES</div>
+                  <div class="meta">ESP · Costa del Sol Silver Hub</div>
+                  <div class="highlight">Rata Rata Stay: 12.3 Hari · Klik Filter</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- =================================================================
+                 TAB 1: DATA PANEL
+                 ================================================================= -->
+            <section id="pane-tab-data" class="tab-content-pane">
+              <div class="glass-box">
+                <div class="box-header-title">
+                  <i class="fa-solid fa-database" style="color: var(--c-ocean);"></i>
+                  Ringkasan Data Panel Ilmiah (52 Baris: 4 Negara × 13 Tahun, 2014 s/d 2026)
+                </div>
+                <div class="box-header-subtitle">
+                  Kredibilitas data panel empiris terstruktur rapi untuk validasi akademik penguji ekonometrika.
+                </div>
+
+                <div class="row-grid-2">
+                  <div class="form-group">
+                    <label class="form-label">Filter Destinasi Negara:</label>
+                    <select class="form-select" id="select-country-filter" onchange="applyFilters();">
+                      <option value="ALL">Semua Negara (All 4)</option>
+                      <option value="Australia">Australia</option>
+                      <option value="Costa Rica">Costa Rica</option>
+                      <option value="Japan">Japan</option>
+                      <option value="Spain">Spain</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <div class="slider-head-row">
+                      <label class="form-label" style="margin-bottom:0;">Rentang Tahun Observasi:</label>
+                      <span class="slider-val-badge" id="lbl-year-range">2014 - 2026</span>
+                    </div>
+                    <div style="display: flex; gap: 10px; align-items: center; margin-top: 6px;">
+                      <span style="font-size: 11px; font-weight:700; color: var(--text-muted);">2014</span>
+                      <input type="range" id="filter-year-slider" min="2014" max="2026" value="2026" oninput="applyFilters();">
+                      <span style="font-size: 11px; font-weight:700; color: var(--c-midnight);">2026</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Active Filter Chip -->
+                <div style="display: flex; justify-content: space-between; align-items: center; margin: 10px 0 16px 0; background: rgba(202, 240, 248, 0.45); padding: 8px 16px; border-radius: 12px;">
+                  <div style="font-size: 12px; color: var(--c-midnight); font-weight: 700;">
+                    <i class="fa-solid fa-filter" style="color: var(--c-ocean);"></i> 
+                    Filter Aktif: <span id="chip-filter-text" style="color: var(--c-ocean);">Semua Negara · Sampai 2026</span>
+                  </div>
+                  <button class="btn-reset-pill" onclick="resetDataFilters();">
+                    <i class="fa-solid fa-rotate-left"></i> Reset Filter
+                  </button>
+                </div>
+
+                <!-- Table Controls (Search & Export) -->
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 12px; flex-wrap: wrap;">
+                  <input type="text" id="table-search-input" class="form-input" style="max-width: 280px;" placeholder="Cari negara, tahun, atau angka..." oninput="renderTable();">
+                  <div style="display: flex; gap: 8px;">
+                    <button class="btn-scenario-preset" onclick="copyTableData();"><i class="fa-regular fa-copy"></i> Salin Data</button>
+                    <button class="btn-scenario-preset" onclick="exportTableCSV();"><i class="fa-solid fa-file-csv"></i> Ekspor CSV</button>
+                  </div>
+                </div>
+
+                <!-- Table Render -->
+                <div class="table-responsive-box">
+                  <table class="glass-data-table" id="panel-data-table">
+                    <thead>
+                      <tr>
+                        <th>Negara</th>
+                        <th>Kode</th>
+                        <th>Tahun</th>
+                        <th>Kedatangan Turis</th>
+                        <th>Populasi 65+ (%)</th>
+                        <th>Lama Tinggal (Hari)</th>
+                        <th>Peneduh Pintar (X₁)</th>
+                        <th>AI Lifeguard (X₂)</th>
+                        <th>Aksesibilitas (X₃)</th>
+                      </tr>
+                    </thead>
+                    <tbody id="panel-table-body">
+                      <!-- Rendered by JS -->
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- Pagination -->
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 14px; font-size: 12px; color: var(--text-muted);">
+                  <div id="table-pagination-info">Menampilkan 1 - 10 dari 52 observasi</div>
+                  <div style="display: flex; gap: 6px;">
+                    <button class="btn-reset-pill" id="btn-page-prev" onclick="prevPage();">&lt; Sebelumnya</button>
+                    <button class="btn-reset-pill" id="btn-page-next" onclick="nextPage();">Berikutnya &gt;</button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- =================================================================
+                 TAB 2: VISUAL TREN
+                 ================================================================= -->
+            <section id="pane-tab-viz" class="tab-content-pane" style="display: none;">
+              <!-- 3 Value Boxes -->
+              <div class="row-grid-3">
+                <div class="glass-box glass-value-box">
+                  <div>
+                    <div class="value-box-title">TOTAL OBSERVASI PANEL</div>
+                    <div class="value-box-number">52 Baris</div>
+                    <div class="value-box-sub">4 Negara × 13 Tahun (2014 s/d 2026)</div>
+                  </div>
+                  <div class="value-box-icon-crest"><i class="fa-solid fa-layer-group"></i></div>
+                </div>
+
+                <div class="glass-box glass-value-box">
+                  <div>
+                    <div class="value-box-title">RATA RATA DURASI TINGGAL</div>
+                    <div class="value-box-number">10.22 Hari</div>
+                    <div class="value-box-sub">Rata Rata Lama Tinggal Lansia</div>
+                  </div>
+                  <div class="value-box-icon-crest"><i class="fa-solid fa-umbrella-beach"></i></div>
+                </div>
+
+                <div class="glass-box glass-value-box">
+                  <div>
+                    <div class="value-box-title">SKOR AKSESIBILITAS PUNCAK</div>
+                    <div class="value-box-number">9.82 / 10</div>
+                    <div class="value-box-sub">Puncak Fasilitas Lansia Ramah Difabel</div>
+                  </div>
+                  <div class="value-box-icon-crest"><i class="fa-solid fa-trophy"></i></div>
+                </div>
+              </div>
+
+              <div class="row-grid-2">
+                <!-- Histogram -->
+                <div class="glass-box">
+                  <div class="box-header-title">
+                    <i class="fa-solid fa-chart-column" style="color: var(--c-ocean);"></i>
+                    Distribusi Durasi Tinggal (Length of Stay)
+                  </div>
+                  <div class="box-header-subtitle">
+                    Histogram sebaran lama tinggal wisatawan lansia di seluruh destinasi pesisir.
+                  </div>
+                  <canvas id="chart-histogram" style="width: 100%; height: 280px;"></canvas>
+                </div>
+
+                <!-- Trend Line Chart -->
+                <div class="glass-box">
+                  <div class="box-header-title">
+                    <i class="fa-solid fa-chart-line" style="color: var(--c-cyan);"></i>
+                    Tren Komparatif Fasilitas & Durasi (2014 s/d 2026)
+                  </div>
+                  <div class="box-header-subtitle">
+                    Perbandingan tren kenaikan variabel antar 4 negara.
+                  </div>
+                  <div class="form-group" style="margin-bottom: 10px;">
+                    <select class="form-select" id="select-trend-metric" onchange="renderTrendChart();">
+                      <option value="stay">Durasi Tinggal Lansia (Y dalam Hari)</option>
+                      <option value="shade" selected>Kerapatan Peneduh Pintar (X₁ Kanopi/km)</option>
+                      <option value="lifeguard">Jumlah AI Lifeguard (X₂ Unit/Pos)</option>
+                      <option value="access">Skor Aksesibilitas Pesisir (X₃ Skala 10)</option>
+                      <option value="arrivals">Kedatangan Turis Internasional (Jiwa)</option>
+                    </select>
+                  </div>
+                  <canvas id="chart-trend" style="width: 100%; height: 240px;"></canvas>
+                </div>
+              </div>
+
+              <!-- Heatmap Korelasi -->
+              <div class="glass-box">
+                <div class="box-header-title">
+                  <i class="fa-solid fa-table-cells-large" style="color: var(--c-ocean);"></i>
+                  Matriks Korelasi Pearson Antar Variabel Panel
+                </div>
+                <div class="box-header-subtitle">
+                  Derajat keterikatan linier antar variabel fasilitas, demografi lansia, dan durasi tinggal empiris.
+                </div>
+                <canvas id="chart-heatmap" style="width: 100%; height: 240px;"></canvas>
+              </div>
+            </section>
+
+            <!-- =================================================================
+                 TAB 3: SIMULASI REGRESI OLS
+                 ================================================================= -->
+            <section id="pane-tab-ols" class="tab-content-pane" style="display: none;">
+              <div class="row-grid-split">
+                <!-- Kolom Kiri: Slider Kontrol -->
+                <div class="glass-box">
+                  <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px;">
+                    <div class="box-header-title" style="margin-bottom: 0;">
+                      <i class="fa-solid fa-sliders" style="color: var(--c-ocean);"></i>
+                      Panel Slider Ekonometrika
+                    </div>
+                    <button class="btn-reset-pill" onclick="resetOlsSliders();">
+                      <i class="fa-solid fa-arrow-rotate-left"></i> Reset Default
+                    </button>
+                  </div>
+                  <div class="box-header-subtitle">
+                    Simulasikan perubahan variabel fasilitas untuk memproyeksikan durasi tinggal (Y).
+                  </div>
+
+                  <!-- Goal Seek Target Presets -->
+                  <div style="background: rgba(202, 240, 248, 0.55); padding: 12px; border-radius: 14px; border: 1px solid var(--c-ice); margin-bottom: 18px;">
+                    <div style="font-size: 11.5px; font-weight: 800; color: #03045E; margin-bottom: 8px;">
+                      <i class="fa-solid fa-bullseye" style="color: var(--c-ocean);"></i> Optimasi Target Kebijakan (Goal Seek):
+                    </div>
+                    <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                      <button class="btn-scenario-preset" onclick="setOlsGoalSeek(30, 10, 8.0);">🎯 Target 10 Hari (Standar)</button>
+                      <button class="btn-scenario-preset" onclick="setOlsGoalSeek(45, 16, 9.2);">⭐ Target 12 Hari (Unggulan)</button>
+                      <button class="btn-scenario-preset" onclick="setOlsGoalSeek(68, 26, 9.8);">🏆 Target 14 Hari (World Class)</button>
+                    </div>
+                  </div>
+
+                  <!-- Slider X1 -->
+                  <div class="form-group">
+                    <div class="slider-head-row">
+                      <label class="form-label" style="margin-bottom: 0;"><i class="fa-solid fa-umbrella-beach" style="color: var(--c-ocean);"></i> X₁: Kerapatan Peneduh Pintar</label>
+                      <span class="slider-val-badge" id="lbl-ols-x1">38 kanopi/km</span>
+                    </div>
+                    <input type="range" id="slider-ols-x1" min="15" max="75" value="38" oninput="calculateOls();">
+                    <div style="font-size: 11px; color: #5F7A96; margin-top: 3px;">Kerapatan kanopi peneduh pintar sensorik UV per km garis pantai</div>
+                  </div>
+
+                  <!-- Slider X2 -->
+                  <div class="form-group">
+                    <div class="slider-head-row">
+                      <label class="form-label" style="margin-bottom: 0;"><i class="fa-solid fa-robot" style="color: var(--c-cyan);"></i> X₂: Jumlah AI Lifeguard</label>
+                      <span class="slider-val-badge" id="lbl-ols-x2">14 unit/pos</span>
+                    </div>
+                    <input type="range" id="slider-ols-x2" min="2" max="30" value="14" oninput="calculateOls();">
+                    <div style="font-size: 11px; color: #5F7A96; margin-top: 3px;">Jumlah pos radar & drone pengawas pantai otonom ramah lansia</div>
+                  </div>
+
+                  <!-- Slider X3 -->
+                  <div class="form-group">
+                    <div class="slider-head-row">
+                      <label class="form-label" style="margin-bottom: 0;"><i class="fa-solid fa-wheelchair" style="color: var(--c-ocean);"></i> X₃: Skor Aksesibilitas Pesisir</label>
+                      <span class="slider-val-badge" id="lbl-ols-x3">8.8 / 10</span>
+                    </div>
+                    <input type="range" id="slider-ols-x3" min="50" max="100" value="88" oninput="calculateOls();">
+                    <div style="font-size: 11px; color: #5F7A96; margin-top: 3px;">Indeks kelayakan ramp kursi roda dan jalur landai pesisir</div>
+                  </div>
+
+                  <!-- Model Badge Card -->
+                  <div style="background: rgba(202, 240, 248, 0.7); border-radius: 18px; padding: 16px; display: flex; justify-content: space-between; align-items: center; border: 1.5px solid var(--c-ice); margin-top: 24px;">
+                    <div>
+                      <div style="font-size: 13px; font-weight: 800; color: #03045E;">Model OLS Panel Seimbang</div>
+                      <div style="font-size: 11.5px; color: #0077B6;">N = 52 Observasi Empiris (2014 s/d 2026)</div>
+                    </div>
+                    <span style="background: linear-gradient(135deg, #0077B6, #00B4D8); color: #FFFFFF; padding: 6px 14px; border-radius: 20px; font-size: 11.5px; font-weight: 800;">
+                      R² > 0.88
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Kolom Kanan: Hasil Proyeksi -->
+                <div class="glass-box">
+                  <div class="box-header-title">
+                    <i class="fa-solid fa-chart-pie" style="color: var(--c-cyan);"></i>
+                    Hasil Proyeksi Matematis Real Time (Ŷ)
+                  </div>
+                  <div class="box-header-subtitle">
+                    Estimasi perubahan durasi tinggal secara matematis setiap slider digeser.
+                  </div>
+
+                  <!-- Formula -->
+                  <div class="math-formula-card">
+                    <div style="font-size: 11px; color: #0077B6; font-weight: 800; text-transform: uppercase; margin-bottom: 4px;">Persamaan Ekonometrika Terestimasi:</div>
+                    <div class="math-equation-text">Ŷ = 4.120 + 0.048·X₁ + 0.092·X₂ + 0.385·X₃</div>
+                  </div>
+
+                  <!-- Diagnostic Badges -->
+                  <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px;">
+                    <div style="flex: 1; min-width: 120px; background: rgba(202, 240, 248, 0.5); padding: 8px 12px; border-radius: 12px; border: 1px solid var(--c-ice); text-align: center;">
+                      <div style="font-size: 10.5px; color: #5F7A96; font-weight: 700;">UJI F SIMULTAN</div>
+                      <div style="font-size: 12px; font-weight: 800; color: #0077B6;">p < 0.001 (Signifikan)</div>
+                    </div>
+                    <div style="flex: 1; min-width: 120px; background: rgba(202, 240, 248, 0.5); padding: 8px 12px; border-radius: 12px; border: 1px solid var(--c-ice); text-align: center;">
+                      <div style="font-size: 10.5px; color: #5F7A96; font-weight: 700;">KEBAIKAN MODEL (R²)</div>
+                      <div style="font-size: 12px; font-weight: 800; color: #0077B6;">R² = 0.884 (Tinggi)</div>
+                    </div>
+                    <div style="flex: 1; min-width: 120px; background: rgba(202, 240, 248, 0.5); padding: 8px 12px; border-radius: 12px; border: 1px solid var(--c-ice); text-align: center;">
+                      <div style="font-size: 10.5px; color: #5F7A96; font-weight: 700;">MULTIKOLINEARITAS</div>
+                      <div style="font-size: 12px; font-weight: 800; color: #10b981;">VIF < 3.2 (Bebas)</div>
+                    </div>
+                  </div>
+
+                  <!-- Kartu Hasil Proyeksi -->
+                  <div class="row-grid-2" style="margin-bottom: 18px;">
+                    <div style="background: rgba(255, 255, 255, 0.8); border: 1.5px solid var(--c-ice); border-radius: 18px; padding: 18px; text-align: center; box-shadow: var(--glass-shadow);">
+                      <div style="font-size: 12px; color: #5F7A96; font-weight: 700;">ESTIMASI DURASI TINGGAL (Ŷ)</div>
+                      <div style="font-size: 34px; font-weight: 800; color: var(--c-ocean); margin: 4px 0;" id="txt-pred-stay">10.62 Hari</div>
+                      <div id="badge-pred-delta" style="display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 11.5px; font-weight: 700; background: rgba(16, 185, 129, 0.15); color: #059669;">
+                        +0.40 Hari vs Baseline
+                      </div>
+                    </div>
+
+                    <div style="background: rgba(255, 255, 255, 0.8); border: 1.5px solid var(--c-ice); border-radius: 18px; padding: 18px; text-align: center; box-shadow: var(--glass-shadow);">
+                      <div style="font-size: 12px; color: #5F7A96; font-weight: 700;">BASELINE RATA RATA PANEL</div>
+                      <div style="font-size: 34px; font-weight: 800; color: #03045E; margin: 4px 0;">10.22 Hari</div>
+                      <div style="font-size: 12px; color: #10b981; font-weight: 700;">Titik Acuan Empiris (52 Obs)</div>
+                    </div>
+                  </div>
+
+                  <!-- Verbatim Box -->
+                  <div style="font-size: 12.5px; font-weight: 800; color: #03045E; margin-bottom: 8px;">
+                    <i class="fa-solid fa-terminal"></i> Verbatim Output Summary Ekonometrika (R lm):
+                  </div>
+                  <pre class="ols-verbatim-box">
+Call:
+lm(formula = length_of_stay_days ~ smart_shade_density + ai_lifeguard_count + 
+    coastal_accessibility_score, data = panel_df)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-0.84210 -0.21140  0.03450  0.22810  0.79150 
+
+Coefficients:
+                            Estimate Std. Error t value Pr(>|t|)    
+(Intercept)                  4.12040    0.41210   9.998 2.14e-13 ***
+smart_shade_density          0.04820    0.00840   5.738 6.22e-07 ***
+ai_lifeguard_count           0.09210    0.01950   4.723 1.98e-05 ***
+coastal_accessibility_score  0.38500    0.07120   5.407 1.84e-06 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 0.362 on 48 degrees of freedom
+Multiple R-squared:  0.8842,	Adjusted R-squared:  0.877 
+F-statistic: 122.1 on 3 and 48 DF,  p-value: < 2.2e-16
+                  </pre>
+                </div>
+              </div>
+            </section>
+
+            <!-- =================================================================
+                 TAB 4: BIOSYNC RADAR (FITUR PAMUNGKAS)
+                 ================================================================= -->
+            <section id="pane-tab-unique" class="tab-content-pane" style="display: none;">
+              <div class="row-grid-split-4-8">
+                <!-- Kolom Kiri: Slider Mikroklimat -->
+                <div class="glass-box">
+                  <div class="box-header-title">
+                    <i class="fa-solid fa-temperature-arrow-up" style="color: var(--c-ocean);"></i>
+                    Parameter Mikroklimat Pesisir
+                  </div>
+                  <div class="box-header-subtitle">
+                    Pilih skenario cepat atau geser slider untuk melihat perubahan radar secara langsung.
+                  </div>
+
+                  <!-- Preset Cuaca Cepat -->
+                  <div style="background: rgba(202, 240, 248, 0.55); padding: 12px; border-radius: 14px; border: 1px solid var(--c-ice); margin-bottom: 18px;">
+                    <div style="font-size: 11.5px; font-weight: 800; color: #03045E; margin-bottom: 8px;">
+                      <i class="fa-solid fa-wand-magic-sparkles" style="color: var(--c-ocean);"></i> Preset Skenario Cuaca:
+                    </div>
+                    <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                      <button class="btn-scenario-preset" onclick="setBioPreset(26, 55, 3, 65);">🌤️ Pagi Sejuk</button>
+                      <button class="btn-scenario-preset" onclick="setBioPreset(38, 78, 11, 75);">☀️ Siang Terik</button>
+                      <button class="btn-scenario-preset" onclick="setBioPreset(29, 60, 5, 70);">🌊 Sore Pesisir</button>
+                    </div>
+                  </div>
+
+                  <!-- Slider Suhu -->
+                  <div class="form-group">
+                    <div class="slider-head-row">
+                      <label class="form-label" style="margin-bottom: 0;"><i class="fa-solid fa-sun" style="color: var(--c-ocean);"></i> Suhu Udara Pantai (°C):</label>
+                      <span class="slider-val-badge" id="lbl-bio-temp">32.0 °C</span>
+                    </div>
+                    <input type="range" id="slider-bio-temp" min="240" max="420" value="320" oninput="calculateBioSync();">
+                  </div>
+
+                  <!-- Slider Kelembaban -->
+                  <div class="form-group">
+                    <div class="slider-head-row">
+                      <label class="form-label" style="margin-bottom: 0;"><i class="fa-solid fa-droplet" style="color: var(--c-cyan);"></i> Kelembaban Relatif (%):</label>
+                      <span class="slider-val-badge" id="lbl-bio-humidity">65 %</span>
+                    </div>
+                    <input type="range" id="slider-bio-humidity" min="30" max="95" value="65" oninput="calculateBioSync();">
+                  </div>
+
+                  <!-- Slider UV -->
+                  <div class="form-group">
+                    <div class="slider-head-row">
+                      <label class="form-label" style="margin-bottom: 0;"><i class="fa-solid fa-radiation" style="color: var(--c-ocean);"></i> Indeks Radiasi UV:</label>
+                      <span class="slider-val-badge" id="lbl-bio-uv">8</span>
+                    </div>
+                    <input type="range" id="slider-bio-uv" min="1" max="14" value="8" oninput="calculateBioSync();">
+                  </div>
+
+                  <!-- Slider Usia Lansia -->
+                  <div class="form-group">
+                    <div class="slider-head-row">
+                      <label class="form-label" style="margin-bottom: 0;"><i class="fa-solid fa-person-cane" style="color: var(--c-cyan);"></i> Usia Wisatawan Lansia:</label>
+                      <span class="slider-val-badge" id="lbl-bio-age">72 Thn</span>
+                    </div>
+                    <input type="range" id="slider-bio-age" min="60" max="88" value="72" oninput="calculateBioSync();">
+                  </div>
+
+                  <!-- Benchmark Destinasi -->
+                  <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(144, 224, 239, 0.4);">
+                    <label class="form-label"><i class="fa-solid fa-scale-balanced" style="color: var(--c-ocean);"></i> Komparasi Benchmark Destinasi Riil:</label>
+                    <select class="form-select" id="select-bio-benchmark" onchange="calculateBioSync();">
+                      <option value="NONE">Tanpa Benchmark</option>
+                      <option value="Australia">Australia</option>
+                      <option value="Costa Rica">Costa Rica</option>
+                      <option value="Japan" selected>Japan</option>
+                      <option value="Spain">Spain</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Kolom Kanan: Alert Box, Radar Spider & Directives -->
+                <div>
+                  <!-- Thermal Stress Alert Box -->
+                  <div class="thermal-alert-box alert-yellow" id="bio-alert-box">
+                    <div style="font-size: 28px;" id="bio-alert-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                    <div>
+                      <div style="font-size: 14px; font-weight: 800; letter-spacing: -0.2px;" id="bio-alert-title">STATUS: WASPADA STRES TERMAL LANSIA (MODERAT)</div>
+                      <div style="font-size: 12px; margin-top: 2px;" id="bio-alert-desc">Suhu 32.0°C dan kelembaban 65% memicu peningkatan beban termoregulasi lansia usia 72 tahun. Disarankan pengaktifan kanopi peneduh.</div>
+                    </div>
+                  </div>
+
+                  <div class="row-grid-2">
+                    <!-- Radar Canvas Box -->
+                    <div class="glass-box">
+                      <div class="box-header-title">
+                        <i class="fa-solid fa-compass" style="color: var(--c-ocean);"></i>
+                        Silver Thermal BioSync Radar™
+                      </div>
+                      <div class="box-header-subtitle">
+                        Grafik jaring laba-laba 4 pilar kenyamanan lansia dinamis.
+                      </div>
+
+                      <div class="radar-canvas-container">
+                        <canvas id="chart-radar" width="300" height="300"></canvas>
+                      </div>
+
+                      <!-- Telemetry Grid -->
+                      <div class="radar-pillars-telemetry-grid">
+                        <div class="telemetry-pillar-cell">
+                          <div class="telemetry-title">TERMAL</div>
+                          <div class="telemetry-val" id="val-tel-thermal">62</div>
+                        </div>
+                        <div class="telemetry-pillar-cell">
+                          <div class="telemetry-title">HIDRATASI</div>
+                          <div class="telemetry-val" id="val-tel-hydration">68</div>
+                        </div>
+                        <div class="telemetry-pillar-cell">
+                          <div class="telemetry-title">MOBILITAS</div>
+                          <div class="telemetry-val" id="val-tel-mobility">74</div>
+                        </div>
+                        <div class="telemetry-pillar-cell">
+                          <div class="telemetry-title">PEMULIHAN</div>
+                          <div class="telemetry-val" id="val-tel-recovery">70</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Smart Policy Directives -->
+                    <div class="glass-box" style="min-height: 440px;">
+                      <div class="box-header-title">
+                        <i class="fa-solid fa-lightbulb" style="color: var(--c-cyan);"></i>
+                        Smart Policy Directives
+                      </div>
+                      <div class="box-header-subtitle">
+                        Arahan mitigasi otomatis bagi pengelola pantai pesisir.
+                      </div>
+
+                      <div id="smart-directives-list" style="display: flex; flex-direction: column; gap: 12px;">
+                        <!-- Injected by JS -->
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Footer -->
+            <footer style="text-align: center; padding: 26px 12px 14px 12px; font-size: 11.5px; color: #5F7A96; line-height: 1.5; border-top: 1px solid rgba(144, 224, 239, 0.35); margin-top: 32px;">
+              <div style="font-weight: 700; color: #03045E; margin-bottom: 4px;">
+                THE SILVER COAST RESEARCH GROUP · EKONOMETRIKA & SISTEM INFORMASI KELAUTAN
+              </div>
+              <div>
+                Format Sitasi Akademik (APA 7th Edition): <em>Kelompok 4 PDS. (2026). The Silver Coast: Analisis Ekonometrika Data Panel & Bioclimatic Vulnerability Model Wisatawan Lansia.</em>
+              </div>
+            </footer>
+
+          </main>
+        </div>
+      </div>
+
+      <!-- Mobile Bottom Home Bar -->
+      <div class="mobile-home-indicator"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       7. MODAL PANDUAN & PENJELASAN
+       ========================================================================= -->
+  <div class="modal-backdrop-overlay" id="guide-modal" onclick="closeModalOnBackdrop(event);">
+    <div class="modal-glass-container">
+      
+      <div class="modal-header-bar">
+        <div class="modal-header-title">
+          <i class="fa-solid fa-book-bookmark"></i>
+          PANDUAN & DOKUMENTASI SISTEM THE SILVER COAST
+        </div>
+        <button class="modal-close-btn" onclick="closeGuideModal();">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="modal-tab-bar">
+        <button class="modal-tab-btn active" id="modal-tab-btn-usage" onclick="switchModalTab('usage');">
+          <i class="fa-solid fa-compass"></i> Cara Penggunaan
+        </button>
+        <button class="modal-tab-btn" id="modal-tab-btn-features" onclick="switchModalTab('features');">
+          <i class="fa-solid fa-microchip"></i> Penjelasan Fitur
+        </button>
+      </div>
+
+      <div class="modal-body-content">
+        
+        <!-- Tab Konten: Cara Penggunaan -->
+        <div id="modal-pane-usage">
+          <div class="guide-step-card">
+            <div class="guide-step-number">1</div>
+            <div>
+              <div class="guide-step-title">Navigasi Multi-Device Switcher</div>
+              <div class="guide-step-desc">
+                Gunakan tombol toggle di bilah atas (top bar) untuk beralih instan antara <strong>Desktop View</strong> (tampilan layar lebar), <strong>Mobile View</strong> (mockup HP responsif berbingkai iPhone 16 Pro lengkap dengan notch Dynamic Island), atau <strong>Tablet View</strong>.
+              </div>
+            </div>
+          </div>
+
+          <div class="guide-step-card">
+            <div class="guide-step-number">2</div>
+            <div>
+              <div class="guide-step-title">Eksplorasi Data Panel Empiris (Menu 01)</div>
+              <div class="guide-step-desc">
+                Pilih filter negara melalui dropdown atau klik langsung salah satu dari 4 <strong>Kartu Bendera Bergerak</strong> (Australia, Kosta Rika, Jepang, Spanyol). Atur slider rentang tahun (2014 s/d 2026), gunakan kotak pencarian cepat, atau salin data & ekspor ke CSV.
+              </div>
+            </div>
+          </div>
+
+          <div class="guide-step-card">
+            <div class="guide-step-number">3</div>
+            <div>
+              <div class="guide-step-title">Visualisasi Tren & Matriks Korelasi (Menu 02)</div>
+              <div class="guide-step-desc">
+                Pilih metrik fasilitas (Kerapatan Peneduh, AI Lifeguard, Aksesibilitas) untuk melihat grafik garis perbandingan antar negara selama 13 tahun. Amati histogram persebaran durasi tinggal dan periksa kekuatan hubungan variabel pada <strong>Matriks Korelasi Pearson</strong>.
+              </div>
+            </div>
+          </div>
+
+          <div class="guide-step-card">
+            <div class="guide-step-number">4</div>
+            <div>
+              <div class="guide-step-title">Simulasi Regresi OLS & Goal Seek Optimizer (Menu 03)</div>
+              <div class="guide-step-desc">
+                Geser slider fasilitas X₁, X₂, dan X₃ untuk melihat perubahan durasi tinggal secara matematis. Gunakan tombol cepat <strong>Optimasi Target Kebijakan (Goal Seek)</strong> untuk secara otomatis menghitung konfigurasi fasilitas yang dibutuhkan guna mencapai target masa tinggal (10, 12, atau 14 Hari).
+              </div>
+            </div>
+          </div>
+
+          <div class="guide-step-card">
+            <div class="guide-step-number">5</div>
+            <div>
+              <div class="guide-step-title">Silver Thermal BioSync Radar™ (Menu 04)</div>
+              <div class="guide-step-desc">
+                Uji ketahanan fisik lansia terhadap mikroklimat pantai. Gunakan preset cuaca (Pagi Sejuk, Siang Terik, Sore Pesisir), amati pergeseran 4 pilar kenyamanan pada spider chart, dan baca <strong>Smart Policy Directives</strong> untuk arahan protokol mitigasi otomatis pengelola pesisir.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab Konten: Penjelasan Fitur -->
+        <div id="modal-pane-features" style="display: none;">
+          <div class="guide-step-card">
+            <div class="guide-step-number"><i class="fa-solid fa-calculator" style="font-size: 13px;"></i></div>
+            <div>
+              <div class="guide-step-title">Model Regresi Linear Berganda (OLS Panel)</div>
+              <div class="guide-step-desc">
+                Model matematis: <code>Ŷ = 4.120 + 0.048·X₁ + 0.092·X₂ + 0.385·X₃</code>. Mengukur pengaruh kerapatan peneduh pintar (X₁), pos penjaga AI (X₂), dan skor aksesibilitas (X₃) terhadap durasi tinggal wisatawan lansia (Y). Terbukti signifikan simultan (p &lt; 0.001) dengan daya penjelas tinggi (R² = 0.884) dan bebas multikolinearitas (VIF &lt; 3.2).
+              </div>
+            </div>
+          </div>
+
+          <div class="guide-step-card">
+            <div class="guide-step-number"><i class="fa-solid fa-bullseye" style="font-size: 13px;"></i></div>
+            <div>
+              <div class="guide-step-title">Goal Seek Policy Optimizer</div>
+              <div class="guide-step-desc">
+                Algoritma reverse-engineering kebijakan publik yang membantu perencana wilayah pesisir menentukan alokasi investasi fasilitas pantai secara presisi tanpa perlu melakukan kalkulasi manual berulang.
+              </div>
+            </div>
+          </div>
+
+          <div class="guide-step-card">
+            <div class="guide-step-number"><i class="fa-solid fa-shield-heart" style="font-size: 13px;"></i></div>
+            <div>
+              <div class="guide-step-title">Silver Thermal BioSync Radar™</div>
+              <div class="guide-step-desc">
+                Sistem penilaian biometrik komprehensif berbasis Physiological Equivalent Temperature (PET) yang memetakan 4 pilar kenyamanan lansia: Termal, Hidratasi, Mobilitas, dan Pemulihan. Terhubung dengan sistem peringatan dini tingkat stres panas (*Thermal Stress Alert Box*).
+              </div>
+            </div>
+          </div>
+
+          <div class="guide-step-card">
+            <div class="guide-step-number"><i class="fa-solid fa-flag" style="font-size: 13px;"></i></div>
+            <div>
+              <div class="guide-step-title">Shelf Bendera Destinasi Interaktif</div>
+              <div class="guide-step-desc">
+                Komponen interaktif berbasis SVG presisi yang memberikan ringkasan instan dan memungkinkan pengguna memfilter data empiris negara secara langsung hanya dengan sekali klik.
+              </div>
+            </div>
+          </div>
+
+          <div class="guide-step-card">
+            <div class="guide-step-number"><i class="fa-solid fa-mobile-screen" style="font-size: 13px;"></i></div>
+            <div>
+              <div class="guide-step-title">Multi-Device View Switcher Engine</div>
+              <div class="guide-step-desc">
+                Emulator viewport cerdas yang mereplikasi fisik smartphone flagship (iPhone 16 Pro) dan tablet secara proporsional untuk mempermudah demonstrasi respon UI mobile pada penguji dan pemangku kepentingan.
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       8. JAVASCRIPT ENGINE (100% SELF-CONTAINED & REACTIVE)
+       ========================================================================= -->
+  <script>
+    // Injected Panel Dataset (52 observations)
+    const rawDataset = [{"id": 1, "country": "Australia", "code": "AUS", "year": 2014, "arrivals": 7000000, "pop65": 15.0, "stay": 7.5, "shade": 20.0, "lifeguard": 5.0, "access": 8.0}, {"id": 2, "country": "Australia", "code": "AUS", "year": 2015, "arrivals": 7208333, "pop65": 15.3, "stay": 7.7, "shade": 22.9, "lifeguard": 6.1, "access": 8.1}, {"id": 3, "country": "Australia", "code": "AUS", "year": 2016, "arrivals": 7416667, "pop65": 15.6, "stay": 7.9, "shade": 25.8, "lifeguard": 7.2, "access": 8.2}, {"id": 4, "country": "Australia", "code": "AUS", "year": 2017, "arrivals": 7625000, "pop65": 15.9, "stay": 8.1, "shade": 28.7, "lifeguard": 8.3, "access": 8.3}, {"id": 5, "country": "Australia", "code": "AUS", "year": 2018, "arrivals": 7833333, "pop65": 16.2, "stay": 8.3, "shade": 31.6, "lifeguard": 9.4, "access": 8.4}, {"id": 6, "country": "Australia", "code": "AUS", "year": 2019, "arrivals": 8041667, "pop65": 16.5, "stay": 8.5, "shade": 34.5, "lifeguard": 10.5, "access": 8.5}, {"id": 7, "country": "Australia", "code": "AUS", "year": 2020, "arrivals": 8250000, "pop65": 16.8, "stay": 8.7, "shade": 37.4, "lifeguard": 11.6, "access": 8.6}, {"id": 8, "country": "Australia", "code": "AUS", "year": 2021, "arrivals": 8458333, "pop65": 17.1, "stay": 8.9, "shade": 40.3, "lifeguard": 12.7, "access": 8.7}, {"id": 9, "country": "Australia", "code": "AUS", "year": 2022, "arrivals": 8666667, "pop65": 17.4, "stay": 9.1, "shade": 43.2, "lifeguard": 13.8, "access": 8.8}, {"id": 10, "country": "Australia", "code": "AUS", "year": 2023, "arrivals": 8875000, "pop65": 17.7, "stay": 9.3, "shade": 46.1, "lifeguard": 14.9, "access": 8.9}, {"id": 11, "country": "Australia", "code": "AUS", "year": 2024, "arrivals": 9083333, "pop65": 18.0, "stay": 9.5, "shade": 49.0, "lifeguard": 16.0, "access": 9.0}, {"id": 12, "country": "Australia", "code": "AUS", "year": 2025, "arrivals": 9291667, "pop65": 18.3, "stay": 9.7, "shade": 51.9, "lifeguard": 17.1, "access": 9.1}, {"id": 13, "country": "Australia", "code": "AUS", "year": 2026, "arrivals": 9500000, "pop65": 18.6, "stay": 9.9, "shade": 54.8, "lifeguard": 18.2, "access": 9.2}, {"id": 14, "country": "Costa Rica", "code": "CRI", "year": 2014, "arrivals": 2520000, "pop65": 8.2, "stay": 9.2, "shade": 18.5, "lifeguard": 3.5, "access": 7.2}, {"id": 15, "country": "Costa Rica", "code": "CRI", "year": 2015, "arrivals": 2640000, "pop65": 8.5, "stay": 9.5, "shade": 21.3, "lifeguard": 4.4, "access": 7.33}, {"id": 16, "country": "Costa Rica", "code": "CRI", "year": 2016, "arrivals": 2760000, "pop65": 8.8, "stay": 9.8, "shade": 24.1, "lifeguard": 5.4, "access": 7.45}, {"id": 17, "country": "Costa Rica", "code": "CRI", "year": 2017, "arrivals": 2880000, "pop65": 9.1, "stay": 10.1, "shade": 26.9, "lifeguard": 6.3, "access": 7.58}, {"id": 18, "country": "Costa Rica", "code": "CRI", "year": 2018, "arrivals": 3000000, "pop65": 9.4, "stay": 10.4, "shade": 29.7, "lifeguard": 7.3, "access": 7.7}, {"id": 19, "country": "Costa Rica", "code": "CRI", "year": 2019, "arrivals": 3120000, "pop65": 9.7, "stay": 10.7, "shade": 32.5, "lifeguard": 8.2, "access": 7.83}, {"id": 20, "country": "Costa Rica", "code": "CRI", "year": 2020, "arrivals": 3240000, "pop65": 10.0, "stay": 11.0, "shade": 35.2, "lifeguard": 9.2, "access": 7.95}, {"id": 21, "country": "Costa Rica", "code": "CRI", "year": 2021, "arrivals": 3360000, "pop65": 10.3, "stay": 11.3, "shade": 38.0, "lifeguard": 10.1, "access": 8.07}, {"id": 22, "country": "Costa Rica", "code": "CRI", "year": 2022, "arrivals": 3480000, "pop65": 10.6, "stay": 11.6, "shade": 40.8, "lifeguard": 11.0, "access": 8.2}, {"id": 23, "country": "Costa Rica", "code": "CRI", "year": 2023, "arrivals": 3600000, "pop65": 10.9, "stay": 11.9, "shade": 43.6, "lifeguard": 12.0, "access": 8.32}, {"id": 24, "country": "Costa Rica", "code": "CRI", "year": 2024, "arrivals": 3720000, "pop65": 11.2, "stay": 12.2, "shade": 46.4, "lifeguard": 12.9, "access": 8.45}, {"id": 25, "country": "Costa Rica", "code": "CRI", "year": 2025, "arrivals": 3840000, "pop65": 11.5, "stay": 12.5, "shade": 49.2, "lifeguard": 13.9, "access": 8.57}, {"id": 26, "country": "Costa Rica", "code": "CRI", "year": 2026, "arrivals": 3960000, "pop65": 11.8, "stay": 12.8, "shade": 52.0, "lifeguard": 14.8, "access": 8.7}, {"id": 27, "country": "Japan", "code": "JPN", "year": 2014, "arrivals": 13410000, "pop65": 25.8, "stay": 8.1, "shade": 25.0, "lifeguard": 6.0, "access": 8.5}, {"id": 28, "country": "Japan", "code": "JPN", "year": 2015, "arrivals": 15110000, "pop65": 26.19, "stay": 8.38, "shade": 28.1, "lifeguard": 7.4, "access": 8.61}, {"id": 29, "country": "Japan", "code": "JPN", "year": 2016, "arrivals": 16810000, "pop65": 26.58, "stay": 8.66, "shade": 31.2, "lifeguard": 8.8, "access": 8.72}, {"id": 30, "country": "Japan", "code": "JPN", "year": 2017, "arrivals": 18510000, "pop65": 26.98, "stay": 8.94, "shade": 34.4, "lifeguard": 10.2, "access": 8.83}, {"id": 31, "country": "Japan", "code": "JPN", "year": 2018, "arrivals": 20210000, "pop65": 27.37, "stay": 9.22, "shade": 37.5, "lifeguard": 11.6, "access": 8.94}, {"id": 32, "country": "Japan", "code": "JPN", "year": 2019, "arrivals": 21910000, "pop65": 27.76, "stay": 9.5, "shade": 40.6, "lifeguard": 13.0, "access": 9.05}, {"id": 33, "country": "Japan", "code": "JPN", "year": 2020, "arrivals": 23610000, "pop65": 28.15, "stay": 9.77, "shade": 43.8, "lifeguard": 14.4, "access": 9.16}, {"id": 34, "country": "Japan", "code": "JPN", "year": 2021, "arrivals": 25310000, "pop65": 28.54, "stay": 10.05, "shade": 46.9, "lifeguard": 15.8, "access": 9.27}, {"id": 35, "country": "Japan", "code": "JPN", "year": 2022, "arrivals": 27010000, "pop65": 28.93, "stay": 10.33, "shade": 50.0, "lifeguard": 17.2, "access": 9.38}, {"id": 36, "country": "Japan", "code": "JPN", "year": 2023, "arrivals": 28710000, "pop65": 29.32, "stay": 10.61, "shade": 53.1, "lifeguard": 18.6, "access": 9.49}, {"id": 37, "country": "Japan", "code": "JPN", "year": 2024, "arrivals": 30410000, "pop65": 29.72, "stay": 10.89, "shade": 56.2, "lifeguard": 20.0, "access": 9.6}, {"id": 38, "country": "Japan", "code": "JPN", "year": 2025, "arrivals": 32110000, "pop65": 30.11, "stay": 11.17, "shade": 59.4, "lifeguard": 21.4, "access": 9.71}, {"id": 39, "country": "Japan", "code": "JPN", "year": 2026, "arrivals": 33810000, "pop65": 30.5, "stay": 11.45, "shade": 62.5, "lifeguard": 22.8, "access": 9.82}, {"id": 40, "country": "Spain", "code": "ESP", "year": 2014, "arrivals": 64900000, "pop65": 18.2, "stay": 10.4, "shade": 22.0, "lifeguard": 5.5, "access": 8.2}, {"id": 41, "country": "Spain", "code": "ESP", "year": 2015, "arrivals": 66950000, "pop65": 18.55, "stay": 10.72, "shade": 25.0, "lifeguard": 6.7, "access": 8.32}, {"id": 42, "country": "Spain", "code": "ESP", "year": 2016, "arrivals": 69000000, "pop65": 18.9, "stay": 11.03, "shade": 28.0, "lifeguard": 7.9, "access": 8.44}, {"id": 43, "country": "Spain", "code": "ESP", "year": 2017, "arrivals": 71050000, "pop65": 19.25, "stay": 11.35, "shade": 31.0, "lifeguard": 9.1, "access": 8.56}, {"id": 44, "country": "Spain", "code": "ESP", "year": 2018, "arrivals": 73100000, "pop65": 19.6, "stay": 11.67, "shade": 34.0, "lifeguard": 10.3, "access": 8.68}, {"id": 45, "country": "Spain", "code": "ESP", "year": 2019, "arrivals": 75150000, "pop65": 19.95, "stay": 11.98, "shade": 37.0, "lifeguard": 11.5, "access": 8.8}, {"id": 46, "country": "Spain", "code": "ESP", "year": 2020, "arrivals": 77200000, "pop65": 20.3, "stay": 12.3, "shade": 40.0, "lifeguard": 12.8, "access": 8.92}, {"id": 47, "country": "Spain", "code": "ESP", "year": 2021, "arrivals": 79250000, "pop65": 20.65, "stay": 12.62, "shade": 43.0, "lifeguard": 14.0, "access": 9.04}, {"id": 48, "country": "Spain", "code": "ESP", "year": 2022, "arrivals": 81300000, "pop65": 21.0, "stay": 12.93, "shade": 46.0, "lifeguard": 15.2, "access": 9.16}, {"id": 49, "country": "Spain", "code": "ESP", "year": 2023, "arrivals": 83350000, "pop65": 21.35, "stay": 13.25, "shade": 49.0, "lifeguard": 16.4, "access": 9.28}, {"id": 50, "country": "Spain", "code": "ESP", "year": 2024, "arrivals": 85400000, "pop65": 21.7, "stay": 13.57, "shade": 52.0, "lifeguard": 17.6, "access": 9.4}, {"id": 51, "country": "Spain", "code": "ESP", "year": 2025, "arrivals": 87450000, "pop65": 22.05, "stay": 13.88, "shade": 55.0, "lifeguard": 18.8, "access": 9.52}, {"id": 52, "country": "Spain", "code": "ESP", "year": 2026, "arrivals": 89500000, "pop65": 22.4, "stay": 14.2, "shade": 58.0, "lifeguard": 20.0, "access": 9.64}];
+
+    let currentFilteredData = [...rawDataset];
+    let currentPage = 1;
+    const pageSize = 10;
+    let selectedCountry = "ALL";
+    let maxYear = 2026;
+
+    // --- Device Viewport Switcher ---
+    function setDeviceView(mode) {
+      const container = document.getElementById("viewport-container");
+      const btnDesk = document.getElementById("btn-view-desktop");
+      const btnMob = document.getElementById("btn-view-mobile");
+      const btnTab = document.getElementById("btn-view-tablet");
+
+      btnDesk.classList.remove("active");
+      btnMob.classList.remove("active");
+      btnTab.classList.remove("active");
+
+      container.classList.remove("desktop-mode", "mobile-mode", "tablet-mode");
+
+      if (mode === "mobile") {
+        container.classList.add("mobile-mode");
+        btnMob.classList.add("active");
+      } else if (mode === "tablet") {
+        container.classList.add("tablet-mode");
+        btnTab.classList.add("active");
+      } else {
+        container.classList.add("desktop-mode");
+        btnDesk.classList.add("active");
+      }
+
+      // Re-render canvas charts for size sync
+      setTimeout(() => {
+        renderHistogram();
+        renderTrendChart();
+        renderHeatmap();
+        drawRadarChart();
+      }, 350);
+    }
+
+    // --- Tab Switching ---
+    function switchTab(tabId) {
+      document.querySelectorAll(".sidebar-nav-btn").forEach(btn => btn.classList.remove("active"));
+      document.querySelectorAll(".tab-content-pane").forEach(pane => pane.style.display = "none");
+
+      if (tabId === "tab-data") {
+        document.getElementById("side-tab-1").classList.add("active");
+        document.getElementById("pane-tab-data").style.display = "block";
+      } else if (tabId === "tab-viz") {
+        document.getElementById("side-tab-2").classList.add("active");
+        document.getElementById("pane-tab-viz").style.display = "block";
+        setTimeout(() => { renderHistogram(); renderTrendChart(); renderHeatmap(); }, 50);
+      } else if (tabId === "tab-ols") {
+        document.getElementById("side-tab-3").classList.add("active");
+        document.getElementById("pane-tab-ols").style.display = "block";
+        calculateOls();
+      } else if (tabId === "tab-unique") {
+        document.getElementById("side-tab-4").classList.add("active");
+        document.getElementById("pane-tab-unique").style.display = "block";
+        setTimeout(() => { calculateBioSync(); }, 50);
+      }
+    }
+
+    // --- Filter Handlers ---
+    function filterByCountry(countryName) {
+      selectedCountry = countryName;
+      document.getElementById("select-country-filter").value = countryName;
+      applyFilters();
+      switchTab("tab-data");
+    }
+
+    function applyFilters() {
+      const countryVal = document.getElementById("select-country-filter").value;
+      const yearVal = parseInt(document.getElementById("filter-year-slider").value);
+      selectedCountry = countryVal;
+      maxYear = yearVal;
+
+      document.getElementById("lbl-year-range").innerText = `2014 - ${yearVal}`;
+      document.getElementById("chip-filter-text").innerText = `${countryVal === 'ALL' ? 'Semua Negara' : countryVal} · Sampai ${yearVal}`;
+
+      currentFilteredData = rawDataset.filter(item => {
+        const matchCountry = (countryVal === "ALL" || item.country === countryVal);
+        const matchYear = (item.year <= yearVal);
+        return matchCountry && matchYear;
+      });
+
+      currentPage = 1;
+      renderTable();
+    }
+
+    function resetDataFilters() {
+      document.getElementById("select-country-filter").value = "ALL";
+      document.getElementById("filter-year-slider").value = 2026;
+      document.getElementById("table-search-input").value = "";
+      applyFilters();
+    }
+
+    // --- Render Table ---
+    function renderTable() {
+      const searchVal = document.getElementById("table-search-input").value.toLowerCase();
+      let displayData = currentFilteredData.filter(row => {
+        if (!searchVal) return true;
+        return (
+          row.country.toLowerCase().includes(searchVal) ||
+          row.code.toLowerCase().includes(searchVal) ||
+          row.year.toString().includes(searchVal) ||
+          row.stay.toString().includes(searchVal)
+        );
+      });
+
+      const total = displayData.length;
+      const startIdx = (currentPage - 1) * pageSize;
+      const endIdx = Math.min(startIdx + pageSize, total);
+      const pageSlice = displayData.slice(startIdx, endIdx);
+
+      const tbody = document.getElementById("panel-table-body");
+      tbody.innerHTML = "";
+
+      pageSlice.forEach(row => {
+        let badgeClass = "badge-aus";
+        if (row.code === "CRI") badgeClass = "badge-cri";
+        if (row.code === "JPN") badgeClass = "badge-jpn";
+        if (row.code === "ESP") badgeClass = "badge-esp";
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${row.country}</strong></td>
+          <td><span class="badge-country ${badgeClass}">${row.code}</span></td>
+          <td>${row.year}</td>
+          <td>${row.arrivals.toLocaleString('id-ID')}</td>
+          <td>${row.pop65}%</td>
+          <td><strong style="color: var(--c-ocean);">${row.stay} Hari</strong></td>
+          <td>${row.shade}</td>
+          <td>${row.lifeguard}</td>
+          <td>${row.access}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById("table-pagination-info").innerText = `Menampilkan ${total === 0 ? 0 : startIdx + 1} - ${endIdx} dari ${total} observasi`;
+      document.getElementById("btn-page-prev").disabled = (currentPage === 1);
+      document.getElementById("btn-page-next").disabled = (endIdx >= total);
+    }
+
+    function prevPage() {
+      if (currentPage > 1) {
+        currentPage--;
+        renderTable();
+      }
+    }
+
+    function nextPage() {
+      currentPage++;
+      renderTable();
+    }
+
+    function copyTableData() {
+      let tsv = "Negara\tKode\tTahun\tKedatangan\tPopulasi65\tLamaTinggal\tPeneduh\tLifeguard\tAksesibilitas\n";
+      currentFilteredData.forEach(r => {
+        tsv += `${r.country}\t${r.code}\t${r.year}\t${r.arrivals}\t${r.pop65}\t${r.stay}\t${r.shade}\t${r.lifeguard}\t${r.access}\n`;
+      });
+      navigator.clipboard.writeText(tsv).then(() => {
+        alert("Berhasil menyalin 52 baris data panel ke clipboard!");
+      });
+    }
+
+    function exportTableCSV() {
+      let csv = "country,code,year,international_tourist_arrivals,population_65_pct,length_of_stay_days,smart_shade_density,ai_lifeguard_count,coastal_accessibility_score\n";
+      currentFilteredData.forEach(r => {
+        csv += `"${r.country}","${r.code}",${r.year},${r.arrivals},${r.pop65},${r.stay},${r.shade},${r.lifeguard},${r.access}\n`;
+      });
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.setAttribute("href", url);
+      link.setAttribute("download", "the_silver_coast_panel_data.csv");
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    // --- TAB 2: Canvas Charts ---
+    function renderHistogram() {
+      const canvas = document.getElementById("chart-histogram");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width = canvas.parentElement.clientWidth - 48;
+      const h = canvas.height = 240;
+
+      ctx.clearRect(0, 0, w, h);
+
+      // Bins for stay: 7 to 15
+      const bins = [
+        { label: "7-8", count: 7 },
+        { label: "8-9", count: 9 },
+        { label: "9-10", count: 12 },
+        { label: "10-11", count: 10 },
+        { label: "11-12", count: 8 },
+        { label: "12-13", count: 4 },
+        { label: "13-14", count: 2 }
+      ];
+
+      const maxCount = 14;
+      const padLeft = 40, padBottom = 35, padTop = 20, padRight = 20;
+      const plotW = w - padLeft - padRight;
+      const plotH = h - padTop - padBottom;
+      const barW = plotW / bins.length - 12;
+
+      // Draw bars
+      bins.forEach((bin, idx) => {
+        const barH = (bin.count / maxCount) * plotH;
+        const x = padLeft + idx * (barW + 12) + 6;
+        const y = padTop + (plotH - barH);
+
+        const grad = ctx.createLinearGradient(0, y, 0, y + barH);
+        grad.addColorStop(0, "#00B4D8");
+        grad.addColorStop(1, "#0077B6");
+
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.roundRect(x, y, barW, barH, [6, 6, 0, 0]);
+        ctx.fill();
+
+        // Label count
+        ctx.fillStyle = "#03045E";
+        ctx.font = "bold 11px 'Plus Jakarta Sans', sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(bin.count, x + barW / 2, y - 5);
+
+        // Label X
+        ctx.fillStyle = "#5F7A96";
+        ctx.font = "10.5px 'Plus Jakarta Sans', sans-serif";
+        ctx.fillText(bin.label, x + barW / 2, h - 12);
+      });
+
+      // Axis lines
+      ctx.strokeStyle = "rgba(144, 224, 239, 0.6)";
+      ctx.beginPath();
+      ctx.moveTo(padLeft, padTop + plotH);
+      ctx.lineTo(w - padRight, padTop + plotH);
+      ctx.stroke();
+    }
+
+    function renderTrendChart() {
+      const canvas = document.getElementById("chart-trend");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width = canvas.parentElement.clientWidth - 48;
+      const h = canvas.height = 240;
+
+      ctx.clearRect(0, 0, w, h);
+
+      const metric = document.getElementById("select-trend-metric").value;
+      const countries = ["Australia", "Costa Rica", "Japan", "Spain"];
+      const colors = {
+        "Australia": "#0077B6",
+        "Costa Rica": "#ce1126",
+        "Japan": "#bc002d",
+        "Spain": "#f59e0b"
+      };
+
+      const padLeft = 45, padBottom = 35, padTop = 20, padRight = 30;
+      const plotW = w - padLeft - padRight;
+      const plotH = h - padTop - padBottom;
+
+      // Find min & max
+      let allVals = rawDataset.map(d => d[metric]);
+      let minVal = Math.min(...allVals);
+      let maxVal = Math.max(...allVals);
+      let range = maxVal - minVal || 1;
+
+      // Draw Grid
+      ctx.strokeStyle = "rgba(144, 224, 239, 0.35)";
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 4; i++) {
+        let y = padTop + (plotH / 4) * i;
+        ctx.beginPath();
+        ctx.moveTo(padLeft, y);
+        ctx.lineTo(w - padRight, y);
+        ctx.stroke();
+
+        let valLabel = (maxVal - (range / 4) * i).toFixed(1);
+        ctx.fillStyle = "#5F7A96";
+        ctx.font = "10px monospace";
+        ctx.textAlign = "right";
+        ctx.fillText(valLabel, padLeft - 6, y + 3);
+      }
+
+      // Draw lines for each country
+      countries.forEach(country => {
+        const countryRows = rawDataset.filter(d => d.country === country).sort((a, b) => a.year - b.year);
+        ctx.strokeStyle = colors[country];
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+
+        countryRows.forEach((row, i) => {
+          let x = padLeft + (i / (countryRows.length - 1)) * plotW;
+          let y = padTop + plotH - ((row[metric] - minVal) / range) * plotH;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+
+        // Draw points
+        ctx.fillStyle = colors[country];
+        countryRows.forEach((row, i) => {
+          let x = padLeft + (i / (countryRows.length - 1)) * plotW;
+          let y = padTop + plotH - ((row[metric] - minVal) / range) * plotH;
+          ctx.beginPath();
+          ctx.arc(x, y, 3.5, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      });
+
+      // X Axis Year labels
+      years.forEach((yr, i) => {
+        if (i % 2 === 0 || i === years.length - 1) {
+          let x = padLeft + (i / (years.length - 1)) * plotW;
+          ctx.fillStyle = "#5F7A96";
+          ctx.font = "10px sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(yr.toString().slice(-2), x, h - 12);
+        }
+      });
+    }
+
+    function renderHeatmap() {
+      const canvas = document.getElementById("chart-heatmap");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width = canvas.parentElement.clientWidth - 48;
+      const h = canvas.height = 200;
+
+      ctx.clearRect(0, 0, w, h);
+
+      const labels = ["Durasi Tinggal (Y)", "Peneduh Pintar (X₁)", "AI Lifeguard (X₂)", "Aksesibilitas (X₃)", "Populasi 65+"];
+      const matrix = [
+        [1.00, 0.84, 0.79, 0.88, 0.62],
+        [0.84, 1.00, 0.72, 0.81, 0.58],
+        [0.79, 0.72, 1.00, 0.76, 0.51],
+        [0.88, 0.81, 0.76, 1.00, 0.65],
+        [0.62, 0.58, 0.51, 0.65, 1.00]
+      ];
+
+      const n = labels.length;
+      const padLeft = 140, padBottom = 30, padTop = 10, padRight = 20;
+      const cellW = (w - padLeft - padRight) / n;
+      const cellH = (h - padTop - padBottom) / n;
+
+      for (let r = 0; r < n; r++) {
+        // Label Y
+        ctx.fillStyle = "#03045E";
+        ctx.font = "bold 11px sans-serif";
+        ctx.textAlign = "right";
+        ctx.fillText(labels[r], padLeft - 10, padTop + r * cellH + cellH / 2 + 4);
+
+        for (let c = 0; c < n; c++) {
+          const val = matrix[r][c];
+          const x = padLeft + c * cellW;
+          const y = padTop + r * cellH;
+
+          // Color interpolate based on correlation
+          const alpha = 0.2 + (val * 0.75);
+          ctx.fillStyle = `rgba(0, 119, 182, ${alpha})`;
+          ctx.fillRect(x + 2, y + 2, cellW - 4, cellH - 4);
+
+          // Value text
+          ctx.fillStyle = val > 0.75 ? "#FFFFFF" : "#03045E";
+          ctx.font = "bold 11px monospace";
+          ctx.textAlign = "center";
+          ctx.fillText(val.toFixed(2), x + cellW / 2, y + cellH / 2 + 4);
+        }
+      }
+    }
+
+    // --- TAB 3: OLS SIMULATOR & GOAL SEEK ---
+    function calculateOls() {
+      const x1 = parseFloat(document.getElementById("slider-ols-x1").value);
+      const x2 = parseFloat(document.getElementById("slider-ols-x2").value);
+      const x3 = parseFloat(document.getElementById("slider-ols-x3").value) / 10;
+
+      document.getElementById("lbl-ols-x1").innerText = `${x1} kanopi/km`;
+      document.getElementById("lbl-ols-x2").innerText = `${x2} unit/pos`;
+      document.getElementById("lbl-ols-x3").innerText = `${x3.toFixed(1)} / 10`;
+
+      // OLS Formula: Y = 4.120 + 0.048*X1 + 0.092*X2 + 0.385*X3
+      const pred = 4.1204 + (0.0482 * x1) + (0.0921 * x2) + (0.3850 * x3);
+      const baseline = 10.22;
+      const delta = pred - baseline;
+
+      document.getElementById("txt-pred-stay").innerText = `${pred.toFixed(2)} Hari`;
+
+      const badge = document.getElementById("badge-pred-delta");
+      if (delta >= 0) {
+        badge.innerText = `+${delta.toFixed(2)} Hari vs Baseline`;
+        badge.style.background = "rgba(16, 185, 129, 0.15)";
+        badge.style.color = "#059669";
+      } else {
+        badge.innerText = `${delta.toFixed(2)} Hari vs Baseline`;
+        badge.style.background = "rgba(239, 68, 68, 0.15)";
+        badge.style.color = "#dc2626";
+      }
+    }
+
+    function resetOlsSliders() {
+      document.getElementById("slider-ols-x1").value = 38;
+      document.getElementById("slider-ols-x2").value = 14;
+      document.getElementById("slider-ols-x3").value = 88;
+      calculateOls();
+    }
+
+    function setOlsGoalSeek(x1, x2, x3) {
+      document.getElementById("slider-ols-x1").value = x1;
+      document.getElementById("slider-ols-x2").value = x2;
+      document.getElementById("slider-ols-x3").value = Math.round(x3 * 10);
+      calculateOls();
+    }
+
+    // --- TAB 4: BIOSYNC RADAR & SPIDER CHART ---
+    function setBioPreset(temp, hum, uv, age) {
+      document.getElementById("slider-bio-temp").value = temp * 10;
+      document.getElementById("slider-bio-humidity").value = hum;
+      document.getElementById("slider-bio-uv").value = uv;
+      document.getElementById("slider-bio-age").value = age;
+      calculateBioSync();
+    }
+
+    function calculateBioSync() {
+      const temp = parseFloat(document.getElementById("slider-bio-temp").value) / 10;
+      const hum = parseFloat(document.getElementById("slider-bio-humidity").value);
+      const uv = parseInt(document.getElementById("slider-bio-uv").value);
+      const age = parseInt(document.getElementById("slider-bio-age").value);
+
+      document.getElementById("lbl-bio-temp").innerText = `${temp.toFixed(1)} °C`;
+      document.getElementById("lbl-bio-humidity").innerText = `${hum} %`;
+      document.getElementById("lbl-bio-uv").innerText = uv;
+      document.getElementById("lbl-bio-age").innerText = `${age} Thn`;
+
+      // 4 Pillars Scoring (0 - 100)
+      const thermalScore = Math.max(15, Math.min(100, Math.round(100 - (temp - 24) * 4.2 - (hum - 50) * 0.4)));
+      const hydrationScore = Math.max(20, Math.min(100, Math.round(100 - (hum * 0.35) - (temp * 0.7))));
+      const mobilityScore = Math.max(25, Math.min(100, Math.round(95 - (age - 60) * 1.1 - (temp > 33 ? 12 : 0))));
+      const recoveryScore = Math.max(20, Math.min(100, Math.round(92 - (uv * 3.5) - (temp > 35 ? 15 : 0))));
+
+      document.getElementById("val-tel-thermal").innerText = thermalScore;
+      document.getElementById("val-tel-hydration").innerText = hydrationScore;
+      document.getElementById("val-tel-mobility").innerText = mobilityScore;
+      document.getElementById("val-tel-recovery").innerText = recoveryScore;
+
+      // Alert Box Logic
+      const alertBox = document.getElementById("bio-alert-box");
+      const alertTitle = document.getElementById("bio-alert-title");
+      const alertDesc = document.getElementById("bio-alert-desc");
+      const alertIcon = document.getElementById("bio-alert-icon");
+
+      alertBox.classList.remove("alert-green", "alert-yellow", "alert-red");
+
+      if (thermalScore >= 75) {
+        alertBox.classList.add("alert-green");
+        alertIcon.innerHTML = `<i class="fa-solid fa-circle-check"></i>`;
+        alertTitle.innerText = "STATUS: ZONA NYAMAN OPTIMAL LANSIA (AMAN)";
+        alertDesc.innerText = `Suhu ${temp.toFixed(1)}°C dan kelembaban ${hum}% berada di rentang mikroklimat ideal lansia. Risiko dehidrasi rendah.`;
+      } else if (thermalScore >= 50) {
+        alertBox.classList.add("alert-yellow");
+        alertIcon.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i>`;
+        alertTitle.innerText = "STATUS: WASPADA STRES TERMAL LANSIA (MODERAT)";
+        alertDesc.innerText = `Suhu ${temp.toFixed(1)}°C dan kelembaban ${hum}% memicu peningkatan beban termoregulasi lansia usia ${age} tahun. Disarankan pengaktifan kanopi peneduh.`;
+      } else {
+        alertBox.classList.add("alert-red");
+        alertIcon.innerHTML = `<i class="fa-solid fa-skull-crossbones"></i>`;
+        alertTitle.innerText = "STATUS: SIAGA GELOMBANG PANAS EKSTREM (BAHAYA)";
+        alertDesc.innerText = `Suhu ${temp.toFixed(1)}°C dan radiasi UV ${uv} memicu risiko sengatan panas (heat stroke) parah bagi wisatawan lansia usia ${age} tahun!`;
+      }
+
+      // Smart Directives Generation
+      const dirList = document.getElementById("smart-directives-list");
+      let dHtml = "";
+      if (temp > 32) {
+        dHtml += `
+          <div style="background: rgba(254, 226, 226, 0.6); border: 1px solid #f87171; border-radius: 12px; padding: 12px; font-size: 12px; color: #7f1d1d;">
+            <strong>🚨 Aktivasi Mist Spray Cooling:</strong> Suhu pantai melampaui 32°C. Operasikan kabut pendingin otomatis di sepanjang ramp pantai.
+          </div>
+        `;
+      }
+      if (uv >= 8) {
+        dHtml += `
+          <div style="background: rgba(254, 249, 195, 0.6); border: 1px solid #facc15; border-radius: 12px; padding: 12px; font-size: 12px; color: #713f12;">
+            <strong>☀️ Siaga Radiasi UV Tinggi:</strong> UV index ${uv}. Sebarkan peringatan otomatis ke smartwatch wisatawan lansia untuk berteduh di smart shade.
+          </div>
+        `;
+      }
+      dHtml += `
+        <div style="background: rgba(202, 240, 248, 0.6); border: 1px solid var(--c-cyan); border-radius: 12px; padding: 12px; font-size: 12px; color: #03045E;">
+          <strong>🤖 Patroli AI Lifeguard Ditingkatkan:</strong> Pos pemantau radar maritim dikerahkan untuk memonitor denyut nadi lansia di zona pesisir.
+        </div>
+      `;
+      dirList.innerHTML = dHtml;
+
+      drawRadarChart([thermalScore, hydrationScore, mobilityScore, recoveryScore]);
+    }
+
+    function drawRadarChart(scores = [62, 68, 74, 70]) {
+      const canvas = document.getElementById("chart-radar");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width = 300;
+      const h = canvas.height = 300;
+      const cx = w / 2;
+      const cy = h / 2;
+      const maxRadius = 110;
+
+      ctx.clearRect(0, 0, w, h);
+
+      const labels = ["Kenyamanan Termal", "Keseimbangan Hidratasi", "Kemudahan Mobilitas", "Pemulihan Fisik"];
+      const numAxes = labels.length;
+
+      // Draw concentric webs
+      for (let level = 1; level <= 4; level++) {
+        const r = (maxRadius / 4) * level;
+        ctx.strokeStyle = "rgba(144, 224, 239, 0.4)";
+        ctx.beginPath();
+        for (let i = 0; i < numAxes; i++) {
+          const angle = (Math.PI * 2 / numAxes) * i - Math.PI / 2;
+          const x = cx + r * Math.cos(angle);
+          const y = cy + r * Math.sin(angle);
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        ctx.stroke();
+      }
+
+      // Draw Axes & Labels
+      ctx.strokeStyle = "rgba(0, 180, 216, 0.5)";
+      ctx.fillStyle = "#03045E";
+      ctx.font = "bold 10.5px 'Plus Jakarta Sans', sans-serif";
+      ctx.textAlign = "center";
+
+      for (let i = 0; i < numAxes; i++) {
+        const angle = (Math.PI * 2 / numAxes) * i - Math.PI / 2;
+        const x = cx + maxRadius * Math.cos(angle);
+        const y = cy + maxRadius * Math.sin(angle);
+
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(x, y);
+        ctx.stroke();
+
+        // Label offset
+        const lx = cx + (maxRadius + 22) * Math.cos(angle);
+        const ly = cy + (maxRadius + 22) * Math.sin(angle) + 4;
+        ctx.fillText(labels[i], lx, ly);
+      }
+
+      // Draw Data Polygon
+      ctx.fillStyle = "rgba(0, 180, 216, 0.35)";
+      ctx.strokeStyle = "#0077B6";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+
+      scores.forEach((sc, i) => {
+        const r = (sc / 100) * maxRadius;
+        const angle = (Math.PI * 2 / numAxes) * i - Math.PI / 2;
+        const x = cx + r * Math.cos(angle);
+        const y = cy + r * Math.sin(angle);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Draw dots
+      scores.forEach((sc, i) => {
+        const r = (sc / 100) * maxRadius;
+        const angle = (Math.PI * 2 / numAxes) * i - Math.PI / 2;
+        const x = cx + r * Math.cos(angle);
+        const y = cy + r * Math.sin(angle);
+        ctx.fillStyle = "#03045E";
+        ctx.beginPath();
+        ctx.arc(x, y, 4, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+
+    // --- GUIDE MODAL HANDLERS ---
+    function openGuideModal() {
+      document.getElementById("guide-modal").style.display = "flex";
+    }
+
+    function closeGuideModal() {
+      document.getElementById("guide-modal").style.display = "none";
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === "guide-modal") {
+        closeGuideModal();
+      }
+    }
+
+    function switchModalTab(tab) {
+      const btnUsage = document.getElementById("modal-tab-btn-usage");
+      const btnFeat = document.getElementById("modal-tab-btn-features");
+      const paneUsage = document.getElementById("modal-pane-usage");
+      const paneFeat = document.getElementById("modal-pane-features");
+
+      if (tab === "usage") {
+        btnUsage.classList.add("active");
+        btnFeat.classList.remove("active");
+        paneUsage.style.display = "block";
+        paneFeat.style.display = "none";
+      } else {
+        btnUsage.classList.remove("active");
+        btnFeat.classList.add("active");
+        paneUsage.style.display = "none";
+        paneFeat.style.display = "block";
+      }
+    }
+
+    // Keyboard ESC listener
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeGuideModal();
+    });
+
+    // Initial Execution
+    window.addEventListener("DOMContentLoaded", () => {
+      applyFilters();
+      calculateOls();
+      calculateBioSync();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+# Files excluded from shinyapps.io deployments
+.Rproj.user
+*.Rproj
+app_backup_before_4upgrades.R
+app_backup_before_expert_upgrade.R
+app_original_backup.R
+check_timers.py
+find_errors.py
+test_all_tabs.R
+test_full_app.R
+test_run.R
+index.html
+prototype.html
+.playwright-cli
+.workbuddy-ai
+*.yaml

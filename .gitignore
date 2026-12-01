@@ -1,0 +1,22 @@
+# --- Secrets (JANGAN pernah di-push) ---
+.Renviron
+.Renviron.*
+.env
+.env.*
+
+# --- RStudio / R session artifacts ---
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+
+# --- rsconnect deploy metadata (berisi info akun) ---
+rsconnect/
+
+# --- Agent / tooling local data ---
+.workbuddy-ai/
+
+# --- OS / editor junk ---
+.DS_Store
+Thumbs.db
+*.swp
